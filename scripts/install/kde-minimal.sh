@@ -25,7 +25,7 @@ dnf_install() {
   local packages=($(util_read_package_list "$pkg_file"))
 
   echo "[dnf_install] Installing ${#packages[@]} package(s) with dnf..."
-  sudo dnf in -y --allowerasing "${packages[@]}"
+  sudo dnf in -y --setopt=install_weak_deps=False "${packages[@]}"
 }
 
 usage() {
