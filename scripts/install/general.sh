@@ -47,6 +47,8 @@ STOW_DIR="$SCRIPT_DIR/../../stow"
 source "$SCRIPT_DIR/../utils/packages.sh"
 # shellcheck source=../utils/core.sh
 source "$SCRIPT_DIR/../utils/core.sh"
+# shellcheck source=../utils/steps.sh
+source "$SCRIPT_DIR/../utils/steps.sh"
 
 set_hostname() {
   echo "[set_hostname] Set hostname based on devices.yaml"
@@ -624,109 +626,8 @@ Options:
   -h, --help    Show this help message.
 
 Available steps (in order):
-$(
-    i=1
-    for name in "${ALL_STEPS[@]}"; do
-      printf "  %2d) %s\n" "$i" "$name"
-      ((i++))
-    done
-  )
 EOF
+  util_print_step_list
 }
 
-# Parse args
-STEPS_ARG=""
-LIST_ONLY=false
-declare -a STEP_ARGS=()
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-  -s | --steps)
-    if [[ -n "${2-}" ]]; then
-      STEPS_ARG="$2"
-      shift 2
-      continue
-    else
-      echo "Error: --steps requires an argument" >&2
-      usage
-      exit 2
-    fi
-    ;;
-  -l | --list)
-    LIST_ONLY=true
-    shift
-    ;;
-  -h | --help)
-    usage
-    exit 0
-    ;;
-  --)
-    shift
-    STEP_ARGS+=("$@")
-    break
-    ;;
-  *)
-    STEP_ARGS+=("$1")
-    shift
-    ;;
-  esac
-done
-
-if [[ "$LIST_ONLY" == true ]]; then
-  usage
-  exit 0
-fi
-
-# Build ordered list of steps to run (names)
-declare -a RUN_STEPS=()
-if [[ -z "$STEPS_ARG" ]]; then
-  RUN_STEPS=("${ALL_STEPS[@]}")
-else
-  declare -A requested=()
-  IFS=',' read -ra raw <<<"$STEPS_ARG"
-  for token in "${raw[@]}"; do
-    # trim whitespace
-    step=$(echo "$token" | xargs)
-    if [[ -z "$step" ]]; then
-      continue
-    fi
-    if [[ "$step" =~ ^[0-9]+$ ]]; then
-      idx=$((10#$step))
-      if ((idx < 1 || idx > ${#ALL_STEPS[@]})); then
-        echo "Invalid step number: $step" >&2
-        exit 2
-      fi
-      name="${ALL_STEPS[$((idx - 1))]}"
-      requested["$name"]=1
-    else
-      # Validate name is in ALL_STEPS
-      valid=false
-      for name in "${ALL_STEPS[@]}"; do
-        if [[ "$name" == "$step" ]]; then
-          valid=true
-          requested["$name"]=1
-          break
-        fi
-      done
-      if [[ "$valid" != true ]]; then
-        echo "Invalid step name: $step" >&2
-        exit 2
-      fi
-    fi
-  done
-  # Maintain default order and dedupe
-  for name in "${ALL_STEPS[@]}"; do
-    if [[ -n "${requested[$name]+x}" ]]; then
-      RUN_STEPS+=("$name")
-    fi
-  done
-fi
-
-# Dispatch by name with validation
-for s in "${RUN_STEPS[@]}"; do
-  if declare -F "$s" >/dev/null; then
-    "$s" "${STEP_ARGS[@]}"
-  else
-    echo "Unknown step function: $s" >&2
-    exit 3
-  fi
-done
+util_run_steps --forward-arguments "$@"

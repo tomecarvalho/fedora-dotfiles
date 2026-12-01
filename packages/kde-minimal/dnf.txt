@@ -1,0 +1,5 @@
+kscreen
+mpv
+plasma-desktop
+plasma-workspace
+yt-dlp

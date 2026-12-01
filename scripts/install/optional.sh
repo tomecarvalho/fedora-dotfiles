@@ -3,10 +3,16 @@
 
 set -euo pipefail
 
+# Default, ordered list of descriptive step names
 ALL_STEPS=(
   jellyfin
   vscode_install
 )
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# shellcheck source=../utils/steps.sh
+source "$SCRIPT_DIR/../utils/steps.sh"
 
 VIDEOS_DIR="$HOME/Videos"
 SHOWS_DIR="$VIDEOS_DIR/shows"
@@ -72,97 +78,8 @@ Options:
   -h, --help    Show this help message.
 
 Available steps (in order):
-$(
-    i=1
-    for name in "${ALL_STEPS[@]}"; do
-      printf "  %2d) %s\n" "$i" "$name"
-      ((i++))
-    done
-  )
 EOF
+  util_print_step_list
 }
 
-STEPS_ARG=""
-LIST_ONLY=false
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-  -s | --steps)
-    if [[ -n "${2-}" ]]; then
-      STEPS_ARG="$2"
-      shift 2
-      continue
-    fi
-    echo "Error: --steps requires an argument" >&2
-    usage
-    exit 2
-    ;;
-  -l | --list)
-    LIST_ONLY=true
-    shift
-    ;;
-  -h | --help)
-    usage
-    exit 0
-    ;;
-  *)
-    echo "Unknown argument: $1" >&2
-    usage
-    exit 2
-    ;;
-  esac
-done
-
-if [[ "$LIST_ONLY" == true ]]; then
-  usage
-  exit 0
-fi
-
-declare -a RUN_STEPS=()
-if [[ -z "$STEPS_ARG" ]]; then
-  RUN_STEPS=("${ALL_STEPS[@]}")
-else
-  declare -A requested=()
-  IFS=',' read -ra raw <<<"$STEPS_ARG"
-  for token in "${raw[@]}"; do
-    step=$(echo "$token" | xargs)
-    if [[ -z "$step" ]]; then
-      continue
-    fi
-    if [[ "$step" =~ ^[0-9]+$ ]]; then
-      idx=$((10#$step))
-      if ((idx < 1 || idx > ${#ALL_STEPS[@]})); then
-        echo "Invalid step number: $step" >&2
-        exit 2
-      fi
-      name="${ALL_STEPS[$((idx - 1))]}"
-      requested["$name"]=1
-    else
-      valid=false
-      for name in "${ALL_STEPS[@]}"; do
-        if [[ "$name" == "$step" ]]; then
-          valid=true
-          requested["$name"]=1
-          break
-        fi
-      done
-      if [[ "$valid" != true ]]; then
-        echo "Invalid step name: $step" >&2
-        exit 2
-      fi
-    fi
-  done
-  for name in "${ALL_STEPS[@]}"; do
-    if [[ -n "${requested[$name]+x}" ]]; then
-      RUN_STEPS+=("$name")
-    fi
-  done
-fi
-
-for s in "${RUN_STEPS[@]}"; do
-  if declare -F "$s" >/dev/null; then
-    "$s"
-  else
-    echo "Unknown step function: $s" >&2
-    exit 3
-  fi
-done
+util_run_steps "$@"
