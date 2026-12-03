@@ -9,7 +9,6 @@ ALL_STEPS=(
   dnf_install
   snap_install
   docker_install
-  cursor_install
   claude_install
   claude_plugins
   chrome_install
@@ -113,23 +112,6 @@ claude_plugins() {
   # 1. Firebase (https://firebase.google.com/docs/ai-assistance/mcp-server#claude)
   claude plugin marketplace add firebase/firebase-tools
   claude plugin install firebase@firebase
-}
-
-cursor_install() {
-  local prefix="[cursor_install]"
-
-  echo "$prefix Add Cursor repository"
-  sudo tee /etc/yum.repos.d/cursor.repo << 'EOF'
-[cursor]
-name=Cursor
-baseurl=https://downloads.cursor.com/yumrepo
-enabled=1
-gpgcheck=1
-gpgkey=https://downloads.cursor.com/keys/anysphere.asc
-EOF
-
-  echo "$prefix Install Cursor"
-  sudo dnf in -y cursor
 }
 
 chrome_install() {

@@ -14,8 +14,6 @@ ECHO_PREFIX="[sync-local]"
 
 DIRS_TO_SYNC=(
   "$HOME/.config/Code"
-  "$HOME/.config/Cursor"
-  "$HOME/.cursor"
   "$HOME/.mozilla"
   "$HOME/.oh-my-zsh"
   "$HOME/.ssh"

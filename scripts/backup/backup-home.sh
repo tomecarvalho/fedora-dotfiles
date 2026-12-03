@@ -15,8 +15,6 @@ trap 'rm -rf "$BACKUP_SUBDIR"' EXIT
 # Directories to backup
 DIRS_TO_BACKUP=(
   "$HOME/.config/Code"
-  "$HOME/.config/Cursor"
-  "$HOME/.cursor"
   "$HOME/.mozilla"
   "$HOME/.oh-my-zsh"
   "$HOME/.ssh"
