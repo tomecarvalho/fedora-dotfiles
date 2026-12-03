@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Claude Code hook: desktop notification and sound, unless focused.
-# Usage: notify.sh notification|stop (hook input JSON on stdin)
+# Claude Code Stop hook: notify with Claude's last response and play a sound, unless focused.
+# Input-needed notifications are left to Claude Code's built-in terminal notifications.
+# Usage: notify.sh (hook input JSON on stdin)
 
 set -uo pipefail
 
 MAX_BODY_LENGTH=300
 
-event="${1:?Usage: $0 notification|stop}"
 input="$(cat)"
 
 # True if the focused niri window belongs to a process that this hook descends from
@@ -52,6 +52,7 @@ last_assistant_text() {
 format_body() {
   local body
   body="$(tr '\n' ' ' <<<"$1" | tr -s ' ')"
+  body="${body% }"
   ((${#body} > MAX_BODY_LENGTH)) && body="${body:0:MAX_BODY_LENGTH}…"
   body="${body//&/&amp;}"
   body="${body//</&lt;}"
@@ -64,24 +65,9 @@ is_session_focused && exit 0
 project="$(basename "$(jq -r '.cwd // empty' <<<"$input")")"
 summary="Claude Code${project:+ · $project}"
 
-case "$event" in
-notification)
-  body="$(jq -r '.message // empty' <<<"$input")"
-  urgency=critical
-  sound=window-question
-  ;;
-stop)
-  body="$(last_assistant_text)"
-  urgency=normal
-  sound=complete
-  ;;
-*)
-  echo "Unknown event: $event" >&2
-  exit 2
-  ;;
-esac
+body="$(last_assistant_text)"
 
-notify-send -a "Claude Code" -u "$urgency" "$summary" "$(format_body "${body:-Done}")"
-setsid -f pw-play "/usr/share/sounds/freedesktop/stereo/$sound.oga" >/dev/null 2>&1
+notify-send -a "Claude Code" "$summary" "$(format_body "${body:-Done}")"
+setsid -f pw-play "/usr/share/sounds/freedesktop/stereo/complete.oga" >/dev/null 2>&1
 
 exit 0

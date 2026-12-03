@@ -1,21 +1,11 @@
 {
   "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/fedora-dotfiles/scripts/claude-code/notify.sh\" notification"
-          }
-        ]
-      }
-    ],
     "Stop": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/fedora-dotfiles/scripts/claude-code/notify.sh\" stop"
+            "command": "\"$HOME/fedora-dotfiles/scripts/claude-code/notify.sh\""
           }
         ]
       }
