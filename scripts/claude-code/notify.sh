@@ -68,6 +68,6 @@ summary="Claude Code${project:+ · $project}"
 body="$(last_assistant_text)"
 
 notify-send -a "Claude Code" -i claude-code "$summary" "$(format_body "${body:-Done}")"
-setsid -f pw-play "/usr/share/sounds/freedesktop/stereo/complete.oga" >/dev/null 2>&1
+setsid -f pw-play "/usr/share/sounds/ocean/stereo/completion-partial.oga" >/dev/null 2>&1
 
 exit 0

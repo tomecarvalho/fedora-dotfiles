@@ -1,5 +1,6 @@
 awscli2
 globalprotect-openconnect
 libxcrypt-compat.x86_64
+ocean-sound-theme
 openvpn
 pv
