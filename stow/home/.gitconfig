@@ -1,0 +1,6 @@
+[user]
+    name = Tomé Carvalho
+    email = tomecarv@gmail.com
+
+[includeIf "gitdir:~/mobinteg/"]
+    path = ~/.gitconfig-mobinteg
