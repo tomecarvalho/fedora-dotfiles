@@ -25,11 +25,11 @@ groups:
           output: HDMI-A-1
           workspace: 2
           command: thunderbird
-        - app_id: '^(cursor|com\.todesktop\.[^ ]+)$'
+        - app_id: '^(code|Code|com\.visualstudio\.code)$'
           reuse: false
           output: eDP-1
           workspace: 1
-          command: cursor
+          command: code --profile mobinteg
         - app_id: '^(obsidian|md\.obsidian\.Obsidian)$'
           reuse: true
           output: eDP-1
@@ -37,11 +37,11 @@ groups:
           command: flatpak run md.obsidian.Obsidian
 
       eDP-1:
-        - app_id: '^(cursor|com\.todesktop\.[^ ]+)$'
+        - app_id: '^(code|Code|com\.visualstudio\.code)$'
           reuse: false
           output: eDP-1
           workspace: 1
-          command: cursor
+          command: code --profile mobinteg
         - app_id: '^org\.mozilla\.firefox$'
           reuse: false
           output: eDP-1
