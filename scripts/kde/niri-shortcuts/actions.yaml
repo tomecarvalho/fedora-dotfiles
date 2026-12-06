@@ -1,0 +1,186 @@
+# KDE global shortcut actions, by kglobalshortcutsrc group (component).
+# "services" holds [services][<desktop file>] groups, which store keys only.
+#
+# Each action has:
+# - default: KDE's default keys. Omitted for none.
+# - description: KDE's description of the action.
+# - niri: glob patterns matched against a bind's action and its arguments, joined by spaces.
+#
+# Actions without niri patterns only keep KDE defaults from clashing with niri keys.
+# Defaults are from Plasma 6.8.4. To list them from an existing ~/.config/kglobalshortcutsrc:
+#   awk -F= '/^\[/{g=$0; next} /^_k_friendly_name/{next} g!~/InverseAction/ && NF>1 { split(substr($0, index($0,"=")+1), f, ","); if (f[2]!="none" && f[2]!="") print g " | " $1 " | " f[2] " | " f[3] }' ~/.config/kglobalshortcutsrc
+
+kwin:
+  # Window management
+  Window Close: {default: [Alt+F4], description: Close Window, niri: [close-window]}
+  Window Maximize: {default: [Meta+PgUp], description: Maximise Window, niri: [maximize-column, maximize-window-to-edges]}
+  Window Fullscreen: {description: Make Window Fullscreen, niri: [fullscreen-window]}
+  Overview: {default: [Meta+W], description: Toggle Overview, niri: [toggle-overview]}
+  Window Move Center: {description: Move Window to the Centre, niri: [center-column, center-window]}
+  # Focus
+  Switch Window Left: {default: [Meta+Alt+Left], description: Switch to Window to the Left, niri: [focus-column-left]}
+  Switch Window Down: {default: [Meta+Alt+Down], description: Switch to Window Below, niri: [focus-window-down]}
+  Switch Window Up: {default: [Meta+Alt+Up], description: Switch to Window Above, niri: [focus-window-up]}
+  Switch Window Right: {default: [Meta+Alt+Right], description: Switch to Window to the Right, niri: [focus-column-right]}
+  Switch to Screen to the Left: {description: Switch to Screen to the Left, niri: [focus-monitor-left]}
+  Switch to Screen Below: {description: Switch to Screen Below, niri: [focus-monitor-down]}
+  Switch to Screen Above: {description: Switch to Screen Above, niri: [focus-monitor-up]}
+  Switch to Screen to the Right: {description: Switch to Screen to the Right, niri: [focus-monitor-right]}
+  # Moving windows: columns become quick tiles
+  Window Quick Tile Left: {default: [Meta+Left], description: Quick Tile Window to the Left, niri: [move-column-left]}
+  Window Quick Tile Bottom: {default: [Meta+Down], description: Quick Tile Window to the Bottom, niri: [move-window-down]}
+  Window Quick Tile Top: {default: [Meta+Up], description: Quick Tile Window to the Top, niri: [move-window-up]}
+  Window Quick Tile Right: {default: [Meta+Right], description: Quick Tile Window to the Right, niri: [move-column-right]}
+  Window One Screen to the Left: {description: Move Window One Screen to the Left, niri: [move-column-to-monitor-left, move-window-to-monitor-left]}
+  Window One Screen Down: {description: Move Window One Screen Down, niri: [move-column-to-monitor-down, move-window-to-monitor-down]}
+  Window One Screen Up: {description: Move Window One Screen Up, niri: [move-column-to-monitor-up, move-window-to-monitor-up]}
+  Window One Screen to the Right: {description: Move Window One Screen to the Right, niri: [move-column-to-monitor-right, move-window-to-monitor-right]}
+  # Workspaces become virtual desktops
+  Switch to Desktop 1: {default: [Ctrl+F1, Meta+F1], description: Switch to Desktop 1, niri: [focus-workspace 1]}
+  Switch to Desktop 2: {default: [Ctrl+F2, Meta+F2], description: Switch to Desktop 2, niri: [focus-workspace 2]}
+  Switch to Desktop 3: {default: [Ctrl+F3, Meta+F3], description: Switch to Desktop 3, niri: [focus-workspace 3]}
+  Switch to Desktop 4: {default: [Ctrl+F4, Meta+F4], description: Switch to Desktop 4, niri: [focus-workspace 4]}
+  Switch to Desktop 5: {description: Switch to Desktop 5, niri: [focus-workspace 5]}
+  Switch to Desktop 6: {description: Switch to Desktop 6, niri: [focus-workspace 6]}
+  Switch to Desktop 7: {description: Switch to Desktop 7, niri: [focus-workspace 7]}
+  Switch to Desktop 8: {description: Switch to Desktop 8, niri: [focus-workspace 8]}
+  Switch to Desktop 9: {description: Switch to Desktop 9, niri: [focus-workspace 9]}
+  Switch to Desktop 10: {description: Switch to Desktop 10, niri: [focus-workspace 10]}
+  Window to Desktop 1: {description: Window to Desktop 1, niri: [move-column-to-workspace 1, move-window-to-workspace 1]}
+  Window to Desktop 2: {description: Window to Desktop 2, niri: [move-column-to-workspace 2, move-window-to-workspace 2]}
+  Window to Desktop 3: {description: Window to Desktop 3, niri: [move-column-to-workspace 3, move-window-to-workspace 3]}
+  Window to Desktop 4: {description: Window to Desktop 4, niri: [move-column-to-workspace 4, move-window-to-workspace 4]}
+  Window to Desktop 5: {description: Window to Desktop 5, niri: [move-column-to-workspace 5, move-window-to-workspace 5]}
+  Window to Desktop 6: {description: Window to Desktop 6, niri: [move-column-to-workspace 6, move-window-to-workspace 6]}
+  Window to Desktop 7: {description: Window to Desktop 7, niri: [move-column-to-workspace 7, move-window-to-workspace 7]}
+  Window to Desktop 8: {description: Window to Desktop 8, niri: [move-column-to-workspace 8, move-window-to-workspace 8]}
+  Window to Desktop 9: {description: Window to Desktop 9, niri: [move-column-to-workspace 9, move-window-to-workspace 9]}
+  Window to Desktop 10: {description: Window to Desktop 10, niri: [move-column-to-workspace 10, move-window-to-workspace 10]}
+  Switch to Previous Desktop: {description: Switch to Previous Desktop, niri: [focus-workspace-up]}
+  Switch to Next Desktop: {description: Switch to Next Desktop, niri: [focus-workspace-down]}
+  Window to Previous Desktop: {description: Window to Previous Desktop, niri: [move-column-to-workspace-up, move-window-to-workspace-up]}
+  Window to Next Desktop: {description: Window to Next Desktop, niri: [move-column-to-workspace-down, move-window-to-workspace-down]}
+  # Other KDE defaults
+  Activate Window Demanding Attention: {default: [Meta+Ctrl+A], description: Activate Window Demanding Attention}
+  Edit Tiles: {default: [Meta+T], description: Toggle Tiles Editor}
+  Expose: {default: [Ctrl+F9, Meta+F9], description: Toggle Present Windows (Current desktop)}
+  ExposeAll: {default: [Launch (C), Ctrl+F10, Meta+F10], description: Toggle Present Windows (All desktops)}
+  ExposeClass: {default: [Ctrl+F7, Meta+F7], description: Toggle Present Windows (Window class)}
+  Grid View: {default: [Meta+G], description: Toggle Grid View}
+  Kill Window: {default: [Meta+Ctrl+Esc], description: Kill Window}
+  MoveMouseToCenter: {default: [Meta+F6], description: Center Pointer in Screen}
+  MoveMouseToFocus: {default: [Meta+F5], description: Center Pointer in Focused Window}
+  Show Desktop: {default: [Meta+D], description: Peek at Desktop}
+  Switch One Desktop Down: {default: [Meta+Ctrl+Down], description: Switch One Desktop Down}
+  Switch One Desktop Up: {default: [Meta+Ctrl+Up], description: Switch One Desktop Up}
+  Switch One Desktop to the Left: {default: [Meta+Ctrl+Left], description: Switch One Desktop to the Left}
+  Switch One Desktop to the Right: {default: [Meta+Ctrl+Right], description: Switch One Desktop to the Right}
+  Walk Through Windows: {default: [Alt+Tab, Meta+Tab], description: Walk Through Windows}
+  Walk Through Windows (Reverse): {default: [Alt+Shift+Tab, Meta+Shift+Tab], description: Walk Through Windows (Reverse)}
+  Walk Through Windows of Current Application: {default: ["Alt+`", "Meta+`"], description: Walk Through Windows of Current Application}
+  Walk Through Windows of Current Application (Reverse): {default: ["Alt+~", "Meta+~"], description: Walk Through Windows of Current Application (Reverse)}
+  Window Minimize: {default: [Meta+PgDown], description: Minimise Window}
+  Window One Desktop Down: {default: [Meta+Ctrl+Shift+Down], description: Window One Desktop Down}
+  Window One Desktop Up: {default: [Meta+Ctrl+Shift+Up], description: Window One Desktop Up}
+  Window One Desktop to the Left: {default: [Meta+Ctrl+Shift+Left], description: Window One Desktop to the Left}
+  Window One Desktop to the Right: {default: [Meta+Ctrl+Shift+Right], description: Window One Desktop to the Right}
+  Window Operations Menu: {default: [Alt+F3], description: Window Menu}
+  Window Restore: {default: [Meta+Backspace], description: Restore Window}
+  Window to Next Screen: {default: [Meta+Shift+Right], description: Move Window to Next Screen}
+  Window to Previous Screen: {default: [Meta+Shift+Left], description: Move Window to Previous Screen}
+  disableInputCapture: {default: [Meta+Shift+Esc], description: Disable Active Input Capture}
+  view_actual_size: {default: [Meta+0], description: Zoom to Actual Size}
+  view_zoom_in: {default: [Meta++, "Meta+="], description: Zoom In}
+  view_zoom_out: {default: [Meta+-], description: Zoom Out}
+
+plasmashell:
+  # DMS IPC calls
+  show-on-mouse-pos: {default: [Meta+V], description: Show Clipboard Items at Mouse Position, niri: [spawn dms ipc call clipboard toggle]}
+  clear history: {description: Clear Notification History, niri: [spawn dms ipc call notifications clearAll]}
+  toggle do not disturb: {description: Toggle do not disturb, niri: [spawn dms ipc call notifications toggleDoNotDisturb]}
+  # Other KDE defaults
+  activate application launcher: {default: [Meta, Alt+F1], description: Activate Application Launcher}
+  activate next task manager entry: {default: [Meta+Ctrl+PgDown], description: Activate Next Task Manager Entry}
+  activate previous task manager entry: {default: [Meta+Ctrl+PgUp], description: Activate Previous Task Manager Entry}
+  activate task manager entry 1: {default: [Meta+1], description: Activate Task Manager Entry 1}
+  activate task manager entry 2: {default: [Meta+2], description: Activate Task Manager Entry 2}
+  activate task manager entry 3: {default: [Meta+3], description: Activate Task Manager Entry 3}
+  activate task manager entry 4: {default: [Meta+4], description: Activate Task Manager Entry 4}
+  activate task manager entry 5: {default: [Meta+5], description: Activate Task Manager Entry 5}
+  activate task manager entry 6: {default: [Meta+6], description: Activate Task Manager Entry 6}
+  activate task manager entry 7: {default: [Meta+7], description: Activate Task Manager Entry 7}
+  activate task manager entry 8: {default: [Meta+8], description: Activate Task Manager Entry 8}
+  activate task manager entry 9: {default: [Meta+9], description: Activate Task Manager Entry 9}
+  cycle-panels: {default: [Meta+Alt+P], description: Move keyboard focus between panels}
+  manage activities: {default: [Meta+Q], description: Show Activity Switcher}
+  move active task to left: {default: [Meta+Ctrl+Shift+PgUp], description: Move Active Task Manager Entry Backward}
+  move active task to right: {default: [Meta+Ctrl+Shift+PgDown], description: Move Active Task Manager Entry Forward}
+  show dashboard: {default: [Ctrl+F12], description: Show Desktop}
+  # Keys without a KDE default, found set in existing configs
+  next activity: {description: Walk through activities}
+  previous activity: {description: Walk through activities (Reverse)}
+
+ksmserver:
+  # DMS IPC calls
+  Log Out: {default: [Ctrl+Alt+Del], description: Show Logout Screen, niri: [spawn dms ipc call powermenu toggle]}
+  # Other KDE defaults
+  Lock Session: {default: [Screensaver, Meta+L], description: Lock Session}
+
+org_kde_powerdevil:
+  # DMS IPC calls
+  Increase Screen Brightness: {default: [Monitor Brightness Up], description: Increase Screen Brightness, niri: [spawn dms ipc call brightness increment *]}
+  Decrease Screen Brightness: {default: [Monitor Brightness Down], description: Decrease Screen Brightness, niri: [spawn dms ipc call brightness decrement *]}
+  # Other KDE defaults
+  Decrease Keyboard Brightness: {default: [Keyboard Brightness Down], description: Decrease Keyboard Brightness}
+  Decrease Screen Brightness Small: {default: [Shift+Monitor Brightness Down], description: Decrease Screen Brightness by 1%}
+  Hibernate: {default: [Hibernate], description: Hibernate}
+  Increase Keyboard Brightness: {default: [Keyboard Brightness Up], description: Increase Keyboard Brightness}
+  Increase Screen Brightness Small: {default: [Shift+Monitor Brightness Up], description: Increase Screen Brightness by 1%}
+  PowerDown: {default: [Power Down], description: Power Down}
+  PowerOff: {default: [Power Off], description: Power Off}
+  Sleep: {default: [Sleep], description: Suspend}
+  Toggle Keyboard Backlight: {default: [Keyboard Light On/Off], description: Toggle Keyboard Backlight}
+  powerProfile: {default: [Battery, Meta+B], description: Switch Power Profile}
+
+kmix:
+  # DMS IPC calls
+  increase_volume: {default: [Volume Up], description: Increase Volume, niri: [spawn dms ipc call audio increment *]}
+  decrease_volume: {default: [Volume Down], description: Decrease Volume, niri: [spawn dms ipc call audio decrement *]}
+  mute: {default: [Volume Mute], description: Mute, niri: [spawn dms ipc call audio mute]}
+  increase_microphone_volume: {default: [Microphone Volume Up], description: Increase Microphone Volume, niri: [spawn dms ipc call mic increment *]}
+  decrease_microphone_volume: {default: [Microphone Volume Down], description: Decrease Microphone Volume, niri: [spawn dms ipc call mic decrement *]}
+  mic_mute: {default: [Microphone Mute, Meta+Volume Mute], description: Mute Microphone, niri: [spawn dms ipc call mic mute, spawn dms ipc call audio micmute]}
+  # Other KDE defaults
+  decrease_volume_small: {default: [Shift+Volume Down], description: Decrease Volume by 1%}
+  increase_volume_small: {default: [Shift+Volume Up], description: Increase Volume by 1%}
+
+mediacontrol:
+  # DMS IPC calls
+  playpausemedia: {default: [Media Play], description: Play/Pause media playback, niri: [spawn dms ipc call mpris playPause]}
+  previousmedia: {default: [Media Previous], description: Media playback previous, niri: [spawn dms ipc call mpris previous]}
+  nextmedia: {default: [Media Next], description: Media playback next, niri: [spawn dms ipc call mpris next]}
+  mediavolumeup: {description: Media volume up, niri: [spawn dms ipc call mpris increment *]}
+  mediavolumedown: {description: Media volume down, niri: [spawn dms ipc call mpris decrement *]}
+  # Other KDE defaults
+  pausemedia: {default: [Media Pause], description: Pause media playback}
+  seekbackwardmedia: {default: [Media Rewind], description: Media playback seek backward 5s}
+  seekforwardmedia: {default: [Media Fast Forward], description: Media playback seek forward 5s}
+  stopmedia: {default: [Media Stop], description: Stop media playback}
+
+KDE Keyboard Layout Switcher:
+  # Other KDE defaults
+  Switch to Last-Used Keyboard Layout: {default: [Meta+Alt+L]}
+  Switch to Next Keyboard Layout: {default: [Meta+Alt+K]}
+
+services:
+  org.kde.krunner.desktop:
+    _launch: {default: [Alt+Space, Alt+F2], niri: [spawn dms ipc call spotlight toggle, spawn dms ipc call spotlight-bar toggle]}
+    RunClipboard: {default: [Alt+Shift+F2]}
+  org.kde.kscreen.desktop:
+    ShowOSD: {default: [Display, Meta+P], niri: [spawn dms ipc outputs cycleProfile, spawn dms ipc call outputs cycleProfile]}
+  org.kde.plasma.emojier.desktop:
+    _launch: {default: [Meta+., Meta+Ctrl+Alt+Shift+Space]}
+  org.kde.screenreader.desktop:
+    toggleScreenReader: {default: [Meta+Alt+S]}
+  systemsettings.desktop:
+    _launch: {default: [Tools, Meta+I]}

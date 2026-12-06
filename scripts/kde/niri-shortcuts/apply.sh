@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sets KDE global shortcuts from the versioned niri binds.
-# Binds whose action matches a row in actions.txt set that KDE action; other app spawns become command shortcuts.
+# Binds whose action matches an entry in actions.yaml set that KDE action; other app spawns become command shortcuts.
 # KDE defaults stay unless a niri bind takes their key.
 # Usage: apply.sh [binds.kdl]
 
@@ -8,7 +8,7 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BINDS_FILE="${1:-"$DIR/../../../stow/.config/niri/dms/binds.kdl"}"
-ACTIONS_FILE="$DIR/actions.txt"
+ACTIONS_FILE="$DIR/actions.yaml"
 APPLICATIONS_DIR="${XDG_DATA_HOME:-"$HOME/.local/share"}/applications"
 # Marks command shortcut desktop files created here, so stale ones can be removed
 GENERATED_MARKER="X-Dotfiles-Generated=niri-binds"
@@ -92,17 +92,16 @@ quote_exec_arg() {
   fi
 }
 
-trim() {
-  local s="$1"
-  s="${s#"${s%%[![:space:]]*}"}"
-  printf '%s' "${s%"${s##*[![:space:]]}"}"
-}
-
 # Appends a key to a tab-separated key list, skipping duplicates.
 add_key() {
   local -n list="$1"
   [[ $'\t'"${list-}"$'\t' == *$'\t'"$2"$'\t'* ]] && return
   list="${list:+$list$'\t'}$2"
+}
+
+command -v yq >/dev/null || {
+  echo "yq is required to read $ACTIONS_FILE" >&2
+  exit 1
 }
 
 [[ -f "$BINDS_FILE" ]] || {
@@ -114,18 +113,34 @@ if [[ "${XDG_CURRENT_DESKTOP-}" == *KDE* ]]; then
   echo "Warning: Plasma is running and may overwrite these changes. Run this from another session." >&2
 fi
 
-# Load KDE actions
+# Load KDE actions as rows of: component, action, tab-separated default keys, description, niri patterns
+FIELD_SEP=$'\x1f'
+PATTERN_SEP=$'\x1e'
 declare -a row_component=() row_action=() row_defaults=() row_description=() row_patterns=() row_keys=()
-while IFS='|' read -r component action defaults description patterns; do
-  component="$(trim "$component")"
-  [[ -z "$component" || "$component" == \#* ]] && continue
+while IFS="$FIELD_SEP" read -r component action defaults description patterns; do
   row_component+=("$component")
-  row_action+=("$(trim "$action")")
-  row_defaults+=("$(trim "${defaults//\\t/$'\t'}")")
-  row_description+=("$(trim "$description")")
-  row_patterns+=("$(trim "$patterns")")
+  row_action+=("$action")
+  row_defaults+=("$defaults")
+  row_description+=("$description")
+  row_patterns+=("$patterns")
   row_keys+=("")
-done <"$ACTIONS_FILE"
+done < <(
+  TAB=$'\t' FIELD_SEP="$FIELD_SEP" PATTERN_SEP="$PATTERN_SEP" yq -r '
+    (
+      ((.services // {}) | to_entries[] | .key as $file | .value | to_entries[]
+        | {"component": "services/" + $file, "action": .key, "value": .value}),
+      (del(.services) | to_entries[] | .key as $component | .value | to_entries[]
+        | {"component": $component, "action": .key, "value": .value})
+    )
+    | [
+        .component,
+        .action,
+        ((.value.default // ["none"]) | join(strenv(TAB))),
+        (.value.description // ""),
+        ((.value.niri // []) | join(strenv(PATTERN_SEP)))
+      ]
+    | join(strenv(FIELD_SEP))' "$ACTIONS_FILE"
+)
 
 # Read niri binds
 declare -A claimed=() command_keys=() command_names=()
@@ -160,9 +175,8 @@ while IFS= read -r line; do
 
   matched=false
   for i in "${!row_component[@]}"; do
-    IFS=';' read -ra patterns <<<"${row_patterns[i]}"
+    IFS="$PATTERN_SEP" read -ra patterns <<<"${row_patterns[i]}"
     for pattern in "${patterns[@]}"; do
-      pattern="$(trim "$pattern")"
       # shellcheck disable=SC2053 # Patterns are globs
       if [[ -n "$pattern" && "$niri_action" == $pattern ]]; then
         add_key "row_keys[$i]" "$kde_key"
