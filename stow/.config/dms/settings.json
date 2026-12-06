@@ -125,11 +125,11 @@
     {
       "id": "darkMode",
       "enabled": true,
-      "w": 1,
+      "w": 1.5,
       "h": 1,
       "col": 4,
       "row": 5,
-      "small": false
+      "small": true
     },
     {
       "id": "brightnessSlider",
@@ -156,6 +156,15 @@
       "h": 1,
       "col": 4,
       "row": 2
+    },
+    {
+      "id": "nightMode",
+      "enabled": true,
+      "w": 1.5,
+      "h": 1,
+      "col": 5.5,
+      "row": 5,
+      "small": true
     }
   ],
   "appIdSubstitutions": [],
