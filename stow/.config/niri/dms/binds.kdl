@@ -6,7 +6,7 @@ binds {
     Mod+E hotkey-overlay-title="File Manager (Yazi)" { spawn "kitty" "--class" "yazi" "-e" "yazi"; }
     Mod+Shift+E hotkey-overlay-title="GUI File Manager (Dux Files)" { spawn "dfiles"; }
     Mod+T hotkey-overlay-title="Editor (Neovim)" { spawn "kitty" "--class" "nvim" "-e" "nvim"; }
-    Mod+Shift+T hotkey-overlay-title="GUI Editor (VS Code)" { spawn "code"; }
+    Mod+Shift+T hotkey-overlay-title="GUI Editor (VS Code)" { spawn "code" "--profile" "Default"; }
     Mod+Ctrl+T hotkey-overlay-title="GUI Editor (VS Code) - mobinteg Profile" { spawn "code" "--profile" "mobinteg"; }
     Mod+M hotkey-overlay-title="System Monitor (dgop)" { spawn "kitty" "--class" "dgop" "-e" "dgop"; }
     Mod+Shift+M hotkey-overlay-title="GUI Sytem Monitor" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
