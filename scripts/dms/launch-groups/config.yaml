@@ -25,7 +25,7 @@ groups:
           output: HDMI-A-1
           workspace: 2
           command: thunderbird
-        - app_id: '^(code|Code|com\.visualstudio\.code)$'
+        - app_id: '^(code|Code|com\.visualstudio\.code|com\.microsoft\.VSCode)$'
           reuse: false
           output: eDP-1
           workspace: 1
@@ -37,7 +37,7 @@ groups:
           command: flatpak run md.obsidian.Obsidian
 
       eDP-1:
-        - app_id: '^(code|Code|com\.visualstudio\.code)$'
+        - app_id: '^(code|Code|com\.visualstudio\.code|com\.microsoft\.VSCode)$'
           reuse: false
           output: eDP-1
           workspace: 1
