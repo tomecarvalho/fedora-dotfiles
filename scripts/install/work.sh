@@ -13,6 +13,7 @@ ALL_STEPS=(
   claude_plugins
   chrome_install
   google_cloud_install
+  azure_cli_setup
 )
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -146,6 +147,28 @@ gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
 EOM
 
   sudo dnf in -y google-cloud-cli
+}
+
+azure_cli_setup() {
+  local prefix="[azure_cli_setup]"
+
+  echo "$prefix Install Azure DevOps extension and disable telemetry"
+  az extension add --upgrade --name azure-devops
+  az config set core.collect_telemetry=false
+
+  cat <<'EOF'
+
+[azure_cli_setup] To authenticate, use one of:
+
+  1. Microsoft Entra ID (interactive, browser):
+       az login --allow-no-subscriptions
+
+  2. Personal Access Token (Azure DevOps only):
+       Create a PAT at https://dev.azure.com/<ORGANIZATION>/_usersSettings/tokens
+       az devops login --organization https://dev.azure.com/<ORGANIZATION>
+       (paste the PAT when prompted, or pipe it via AZURE_DEVOPS_EXT_PAT)
+
+EOF
 }
 
 usage() {
