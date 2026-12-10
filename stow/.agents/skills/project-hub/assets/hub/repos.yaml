@@ -1,0 +1,35 @@
+# {{PROJECT}} repo registry: the single source of truth for which repos make up
+# the project. scripts/render-registry.sh generates README.md's repo table and
+# docs/architecture.md's map from it; scripts/link-skills.sh reads it too.
+#
+# Keep this exact layout: the scripts parse it with awk, not a YAML library.
+# - "  - name:" starts a repo (2 spaces); its fields follow at 4 spaces, one per line.
+# - uses: one "      - repo:" (6 spaces) per repo this one depends on, with an
+#   optional "        via:" (8 spaces) saying how (REST, events, shared DB, ...).
+# - status: active (default) | deprecated | retired. Retired repos stay listed.
+# - path: clone location relative to this hub (default ../<name>). Repos are siblings.
+# - skills: shared skills linked into the repo: all (default), none, or [a, b].
+# - Leave a field out rather than giving it an empty value.
+#
+# Example:
+#   - name: example-web
+#     status: active
+#     purpose: Customer-facing web app
+#     owner: Web team
+#     remote: git@example.com:org/example-web.git
+#     web: https://example.com/org/example-web
+#     base_branch: main
+#     uses:
+#       - repo: example-api
+#         via: REST, API_BASE_URL
+
+project: {{PROJECT}}
+hub: {{HUB}}
+repos:
+  - name: {{HUB}}
+    status: active
+    purpose: Project-wide docs, context, rules and shared agent skills (this repo)
+    remote: {{HUB_REMOTE}}
+    web: {{HUB_WEB}}
+    base_branch: main
+    skills: none
