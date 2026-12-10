@@ -1,6 +1,8 @@
 awscli2
+azure-cli
 globalprotect-openconnect
 libxcrypt-compat.x86_64
 ocean-sound-theme
 openvpn
 pv
+python3-pip
