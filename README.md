@@ -21,3 +21,4 @@ See [Installation](./docs/installation.md) and [Installation Groups](./docs/inst
 
 - [Fingerprint](./docs/fingerprint.md): to enable fingerprint authentication.
 - [Matugen](./docs/matugen.md): if apps appear not to follow the colour scheme.
+- [Extending](./docs/extending.md): to layer another dotfiles repository on top of this one.

@@ -49,6 +49,8 @@ source "$SCRIPT_DIR/../utils/packages.sh"
 source "$SCRIPT_DIR/../utils/core.sh"
 # shellcheck source=../utils/steps.sh
 source "$SCRIPT_DIR/../utils/steps.sh"
+# shellcheck source=../utils/stow.sh
+source "$SCRIPT_DIR/../utils/stow.sh"
 
 set_hostname() {
   echo "[set_hostname] Set hostname based on devices.yaml"
@@ -69,15 +71,16 @@ rpm_fusion() {
   local fedora_version
   fedora_version="$(rpm -E %fedora)"
 
-  sudo dnf in -y https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$fedora_version.noarch.rpm
-  sudo dnf in -y https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$fedora_version.noarch.rpm
+  sudo dnf in -y https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-"$fedora_version".noarch.rpm
+  sudo dnf in -y https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-"$fedora_version".noarch.rpm
 }
 
 repos() {
   echo "[repos] Enable additional repositories"
 
   local repos_file="$GENERAL_PKGS_DIR/repos.txt"
-  local repos=($(util_read_package_list "$repos_file"))
+  local -a repos
+  util_read_package_array "$repos_file" repos || return 1
 
   if [[ ${#repos[@]} -eq 0 ]]; then
     echo "[repos] No additional repositories to enable"
@@ -94,7 +97,8 @@ copr() {
   echo "[copr] Enable COPR repositories"
 
   local copr_file="$GENERAL_PKGS_DIR/copr.txt"
-  local repos=($(util_read_package_list "$copr_file"))
+  local -a repos
+  util_read_package_array "$copr_file" repos || return 1
 
   if [[ ${#repos[@]} -eq 0 ]]; then
     echo "[copr] No COPR repositories to enable"
@@ -112,7 +116,8 @@ dnf_install() {
   echo "[dnf_install] Install DNF packages"
 
   local pkg_file="$GENERAL_PKGS_DIR/dnf.txt"
-  local packages=($(util_read_package_list "$pkg_file"))
+  local -a packages
+  util_read_package_array "$pkg_file" packages || return 1
 
   echo "[dnf_install] Installing ${#packages[@]} package(s) with dnf..."
   sudo dnf in -y --allowerasing "${packages[@]}"
@@ -150,7 +155,8 @@ flatpak_install() {
   echo "$prefix Installing Flatpak packages"
 
   local pkg_file="$GENERAL_PKGS_DIR/flatpak.txt"
-  local packages=($(util_read_package_list "$pkg_file"))
+  local -a packages
+  util_read_package_array "$pkg_file" packages || return 1
 
   if [[ ${#packages[@]} -eq 0 ]]; then
     echo "$prefix No packages to install"
@@ -169,7 +175,8 @@ snap_install() {
   echo "$prefix Install Snap packages"
 
   local pkg_file="$GENERAL_PKGS_DIR/snap.txt"
-  local packages=($(util_read_package_list "$pkg_file"))
+  local -a packages
+  util_read_package_array "$pkg_file" packages || return 1
 
   if [[ ${#packages[@]} -eq 0 ]]; then
     echo "$prefix No packages to install"
@@ -309,6 +316,7 @@ node_install() {
 
   # Load NVM
   local nvm_dir="$HOME/.nvm"
+  # shellcheck source=/dev/null
   [ -s "$nvm_dir/nvm.sh" ] && \. "$nvm_dir/nvm.sh"
 
   echo "$prefix Installing latest LTS version of Node via NVM"
@@ -354,11 +362,13 @@ us_pt_keyboard_layout() {
   fi
 }
 
+# The step is named after the tool; `sudo snapper` runs the binary, not this function.
+# shellcheck disable=SC2032,SC2033
 snapper() {
   echo "[snapper] Configure snapper for Btrfs snapshots"
 
   # Create a snapper config for the root filesystem
-  if sudo snapper list | grep -q "^root[[:space:]]"; then
+  if grep -q "^root[[:space:]]" < <(sudo snapper list); then
     echo "[snapper] Snapper config for root already exists"
   else
     echo "[snapper] Creating snapper config for root"
@@ -480,136 +490,7 @@ plymouth_theme() {
 }
 
 stow_apply() {
-  local prefix="[stow_apply]"
-  local -a stow_flags=(--restow --no-folding)
-  local dry_run=0
-
-  while [[ $# -gt 0 ]]; do
-    case "$1" in
-    -n | --no | --simulate)
-      dry_run=1
-      stow_flags+=(--simulate --verbose)
-      ;;
-    --adopt)
-      stow_flags+=(--adopt)
-      ;;
-    *)
-      echo "$prefix Unknown option: $1 (supported: -n, --no, --simulate, --adopt)" >&2
-      return 2
-      ;;
-    esac
-    shift
-  done
-
-  if ((dry_run)); then
-    echo "$prefix DRY RUN: no changes will be made"
-  fi
-
-  echo "$prefix Symlink stow-managed files into their target directories"
-
-  local stow_bin
-  stow_bin="$(type -P stow || true)"
-
-  if [[ -z "$stow_bin" ]]; then
-    echo "$prefix GNU Stow is not installed. Install it first and re-run this step." >&2
-    return 1
-  fi
-
-  if [[ ! -d "$STOW_DIR" ]]; then
-    echo "$prefix Stow directory not found at $STOW_DIR" >&2
-    return 1
-  fi
-
-  local -a packages=()
-  local package
-
-  while IFS= read -r package; do
-    [[ -n "$package" ]] && packages+=("$package")
-  done < <(find "$STOW_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
-
-  if [[ ${#packages[@]} -eq 0 ]]; then
-    echo "$prefix No stow packages found in $STOW_DIR"
-    return 0
-  fi
-
-  # Same stow package, additional install roots 
-  # E.g. Claude Code needs ~/.claude/skills - it doesn't read from ~/.agents
-  declare -A STOW_ALTERNATE_TARGETS=(
-    [.agents]="$HOME/.claude"
-  )
-
-  # Files stow can't rename: symlink [source under $HOME] -> [link under $HOME]
-  # Claude Code reads ~/.claude/CLAUDE.md, not AGENTS.md.
-  declare -A EXTRA_LINKS=(
-    [".claude/CLAUDE.md"]=".agents/AGENTS.md"
-  )
-
-  echo "$prefix Stowing ${#packages[@]} package(s) from $STOW_DIR into $HOME"
-
-  local failed=0
-
-  stow_package() {
-    local package="$1"
-    local package_target="$2"
-    local -a stow_command=("$stow_bin")
-    local -a extra_flags=()
-
-    # AGENTS.md is exposed as CLAUDE.md in the alternate target (see EXTRA_LINKS)
-    if [[ "$package" == .agents && "$package_target" == "$HOME/.claude" ]]; then
-      extra_flags+=(--ignore='^AGENTS\.md$')
-    fi
-
-    if [[ "$package" == system ]] && ((!dry_run)); then
-      stow_command=(sudo "$stow_bin")
-    fi
-
-    echo "$prefix Stowing package: $package (target: $package_target)"
-    "${stow_command[@]}" "${stow_flags[@]}" "${extra_flags[@]}" --dir "$STOW_DIR" --target "$package_target" "$package"
-  }
-
-  for package in "${packages[@]}"; do
-    local package_target="$HOME"
-    local -a targets=()
-
-    if [[ "$package" == .* ]]; then
-      package_target="$HOME/$package"
-    elif [[ "$package" == system ]]; then
-      package_target="/"
-    fi
-
-    targets=("$package_target")
-    if [[ -n "${STOW_ALTERNATE_TARGETS[$package]+x}" ]]; then
-      targets+=("${STOW_ALTERNATE_TARGETS[$package]}")
-    fi
-
-    for package_target in "${targets[@]}"; do
-      stow_package "$package" "$package_target" ||
-        {
-          echo "$prefix Failed to stow package: $package" >&2
-          failed=1
-        }
-    done
-  done
-
-  local link_path link_target
-  for link_path in "${!EXTRA_LINKS[@]}"; do
-    link_target="$HOME/${EXTRA_LINKS[$link_path]}"
-    link_path="$HOME/$link_path"
-
-    if ((dry_run)); then
-      echo "$prefix Would link $link_path -> $link_target"
-      continue
-    fi
-
-    mkdir -p "$(dirname "$link_path")"
-    ln -sfn "$link_target" "$link_path" || {
-      echo "$prefix Failed to link $link_path" >&2
-      failed=1
-    }
-    echo "$prefix Linked $link_path -> $link_target"
-  done
-
-  return "$failed"
+  util_stow_dir "$STOW_DIR" "$@"
 }
 
 usage() {

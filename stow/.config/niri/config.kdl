@@ -140,3 +140,6 @@ include "custom/layout.kdl"
 include "custom/recent-windows.kdl"
 include "custom/input.kdl"
 include "custom/animations.kdl"
+
+// Machine- or layer-specific config (e.g. stowed by another dotfiles repo).
+include optional=true "local.kdl"

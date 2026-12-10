@@ -2,14 +2,22 @@
 # Commits and pushes vaults. Usage: vault-push [vault-name ...]  (default: all)
 
 # Find vaults.yaml next to the real script (resolves the ~/.local/bin symlink)
-cfg="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/vaults.yaml"
-root=$(yq '.root' "$cfg")
+# vaults.yaml plus drop-ins (see lib.sh)
+dir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+cfg="$dir/vaults.yaml"
+# shellcheck source=lib.sh
+source "$dir/lib.sh"
+config=$(vaults_merged_config "$cfg") || {
+  echo "could not read $cfg" >&2
+  exit 1
+}
+root=$(yq '.root' <<<"$config")
 root="${root/#\~/$HOME}"
 root="${root/#\~/$HOME}"
 
 # Use the names given as arguments, otherwise every vault in the YAML
 names=("$@")
-[ ${#names[@]} -eq 0 ] && mapfile -t names < <(yq '.vaults[].name' "$cfg")
+[ ${#names[@]} -eq 0 ] && mapfile -t names < <(yq '.vaults[].name' <<<"$config")
 
 for n in "${names[@]}"; do
   vault="$root/$n"

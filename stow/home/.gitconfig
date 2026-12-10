@@ -2,5 +2,7 @@
     name = Tomé Carvalho
     email = tomecarv@gmail.com
 
-[includeIf "gitdir:~/mobinteg/"]
-    path = ~/.gitconfig-mobinteg
+# Machine- or layer-specific overrides (e.g. stowed by another dotfiles repo).
+# Git ignores this if the file doesn't exist.
+[include]
+    path = ~/.gitconfig.local

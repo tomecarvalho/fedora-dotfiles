@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-# Generate DMS/application-launcher entries for the groups in config.yaml.
+# Generate DMS/application-launcher entries for the launch groups (config.yaml
+# plus drop-ins, see ../lib.sh).
 #
 # Entries use a dedicated launch-group prefix so this helper overwrites only
 # entries it owns.
@@ -9,7 +10,6 @@ set -u
 
 script_dir=$(dirname "$(readlink -f "$0")")
 project_dir=$(dirname "$script_dir")
-config=${LAUNCH_GROUPS_CONFIG:-"$project_dir/config.yaml"}
 data_home=${XDG_DATA_HOME:-"$HOME/.local/share"}
 applications_dir="$data_home/applications"
 launcher="$project_dir/launch-group.sh"
@@ -21,6 +21,10 @@ die() {
 
 command -v yq >/dev/null 2>&1 ||
   die "yq is not available (install the yq package)"
+# shellcheck source=../lib.sh
+source "$project_dir/lib.sh"
+launch_groups_load_config "$project_dir/config.yaml" ||
+  die "could not load config"
 [ -r "$config" ] || die "missing config: $config"
 [ -x "$launcher" ] || die "launcher is not executable: $launcher"
 mkdir -p "$applications_dir" ||

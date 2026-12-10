@@ -1,3 +1,5 @@
+# More vaults can be added as drop-ins in ~/.config/obsidian-vaults/*.yaml
+# (a `vaults:` list in the same format). `root` comes from this file.
 root: ~/Documents/obsidian
 vaults:
   - name: personal
@@ -5,8 +7,3 @@ vaults:
     repo: tomecarvalho/obsidian
     git_name: Tomé Carvalho
     git_email: tomecarv@gmail.com
-  - name: mobinteg
-    ssh_host: github-mobinteg
-    repo: tcarvalho-mobinteg/obsidian
-    git_name: Tomé Carvalho
-    git_email: tcarvalho@mobinteg.com

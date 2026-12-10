@@ -7,12 +7,12 @@
 #   launch-group.sh <group>
 #   launch-group.sh --list
 #
-# The group definitions live in config.yaml next to this script.
+# The group definitions live in config.yaml next to this script, merged with
+# any drop-ins in ${XDG_CONFIG_HOME:-~/.config}/launch-groups/*.yaml.
 
 set -u
 
 script_dir=$(dirname "$(readlink -f "$0")")
-config=${LAUNCH_GROUPS_CONFIG:-"$script_dir/config.yaml"}
 poll_attempts=${LAUNCH_GROUPS_POLL_ATTEMPTS:-40}
 poll_delay=${LAUNCH_GROUPS_POLL_DELAY:-0.25}
 
@@ -23,6 +23,11 @@ die() {
 
 command -v jq >/dev/null 2>&1 || die "jq is not available"
 command -v yq >/dev/null 2>&1 || die "yq is not available (install the yq package)"
+
+# shellcheck source=lib.sh
+source "$script_dir/lib.sh"
+launch_groups_load_config "$script_dir/config.yaml" ||
+  die "could not load config"
 [ -r "$config" ] || die "missing config: $config"
 
 outputs_json=$(niri msg -j outputs 2>/dev/null) ||

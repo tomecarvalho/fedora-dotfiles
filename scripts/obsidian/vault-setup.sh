@@ -3,7 +3,7 @@
 # Sets up each vault in vaults.yaml as a git repo and installs the vault-push command.
 vault_setup() {
   local prefix="[vault-setup]"
-  local dir cfg bin root i n
+  local dir cfg config bin root i n
 
   # Locate this script's directory, the config file, and the install target
   dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -16,8 +16,16 @@ vault_setup() {
     return 1
   }
 
+  # vaults.yaml plus drop-ins (see lib.sh)
+  # shellcheck source=lib.sh
+  source "$dir/lib.sh"
+  config=$(vaults_merged_config "$cfg") || {
+    echo "$prefix could not read $cfg" >&2
+    return 1
+  }
+
   # Read the vaults root and expand a leading ~ to $HOME
-  root=$(yq '.root' "$cfg")
+  root=$(yq '.root' <<<"$config")
   root="${root/#\~/$HOME}"
 
   # Trust GitHub's host key so the first push doesn't prompt
@@ -27,14 +35,14 @@ vault_setup() {
     ssh-keyscan -t ed25519 github.com >>"$HOME/.ssh/known_hosts" 2>/dev/null
 
   # Loop over every vault entry in the YAML
-  n=$(yq '.vaults | length' "$cfg")
+  n=$(yq '.vaults | length' <<<"$config")
   for ((i = 0; i < n; i++)); do
     local name host repo gname gemail vdir
-    name=$(yq ".vaults[$i].name" "$cfg")
-    host=$(yq ".vaults[$i].ssh_host" "$cfg")
-    repo=$(yq ".vaults[$i].repo" "$cfg")
-    gname=$(yq ".vaults[$i].git_name" "$cfg")
-    gemail=$(yq ".vaults[$i].git_email" "$cfg")
+    name=$(yq ".vaults[$i].name" <<<"$config")
+    host=$(yq ".vaults[$i].ssh_host" <<<"$config")
+    repo=$(yq ".vaults[$i].repo" <<<"$config")
+    gname=$(yq ".vaults[$i].git_name" <<<"$config")
+    gemail=$(yq ".vaults[$i].git_email" <<<"$config")
     vdir="$root/$name"
 
     echo "$prefix configuring $name"

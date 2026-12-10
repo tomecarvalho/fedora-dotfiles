@@ -23,7 +23,8 @@ dnf_install() {
   echo "[dnf_install] Install DNF packages"
 
   local pkg_file="$KDE_MINIMAL_PKGS_DIR/dnf.txt"
-  local packages=($(util_read_package_list "$pkg_file"))
+  local -a packages
+  util_read_package_array "$pkg_file" packages || return 1
 
   echo "[dnf_install] Installing ${#packages[@]} package(s) with dnf..."
   sudo dnf in -y --setopt=install_weak_deps=False "${packages[@]}"
