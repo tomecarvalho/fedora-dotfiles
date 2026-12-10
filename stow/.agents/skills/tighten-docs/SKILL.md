@@ -98,6 +98,7 @@ Before:
 
 After:
 
+<!-- markdownlint-disable-next-line MD024 -->
 > ## Caching
 >
 > Results are cached in memory (60 s TTL) and in Redis (1 h TTL). Requests hit the database only on a miss in both tiers.

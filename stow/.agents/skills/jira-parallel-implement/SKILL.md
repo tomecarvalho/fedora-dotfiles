@@ -113,7 +113,7 @@ Feature branches are unchanged by this and remain independently reviewable.
 
 Never force-push. Push each branch with `-u`, then open the PR via the route found in "Forge detection". If opening a PR fails or there is no route, don't retry endlessly or troubleshoot with the user; use "No PR route" below. The Jira key must appear in the branch name and PR title: for Bitbucket (and any Atlassian-linked Jira) that is what links the branch, commits and PR into the issue's Development panel, with no Jira write needed from us.
 
-**Feature PRs**
+### Feature PRs
 
 - Title: `KEY: <Jira summary>`.
 - Destination: the default branch, or the dependency's branch if stacked (say so at the top of the description, give the merge order, and warn not to tick "close source branch" on the base PR until dependents are retargeted or merged).
@@ -121,7 +121,7 @@ Never force-push. Push each branch with `-u`, then open the PR via the route fou
 - Bitbucket renders Markdown in descriptions, but keep it simple (headings, bullets, inline code); no HTML or collapsible sections.
 - Body template, kept short:
 
-```
+```markdown
 Jira: <link>   Epic: <EPIC-KEY or none>   Stacked on: <PR/branch or none>
 
 ## What changed
@@ -143,13 +143,13 @@ Commands run and results; what is not covered.
 
 - The subagent supplies the draft; the orchestrator checks it against the actual diff, trims anything unsupported, and ensures _Review focus_ names real code and isn't generic.
 
-**Epic PRs**
+### Epic PRs
 
 - Title: `EPIC-KEY: <epic summary> (integrated)`. Base: default branch.
 - Body: epic link; table of included features with their PR links; merge order; **Review focus** limited to what only shows up when the features are combined (shared files touched by several features, ordering/migration interactions, integration test results, integration fixes); excluded or failed features; a note that this PR is an alternative to reviewing the feature PRs individually, and that merging one makes the other redundant.
 - Draft if partial or the integrated tests fail.
 
-**No PR route**
+### No PR route
 
 When the orchestrator can't open a PR itself (no connector, token, or CLI; or the call failed), write each PR's title, base branch, source branch and body to the user's Obsidian vault via the `obsidian` skill, as ticket outputs (`tasks/<ID>/prs/<KEY>.md`; epic PRs under the epic's ID), and index them in that ticket's `notes.md`. Include the compare/create-PR URL if one can be derived from the remote. In the final report, say only that the suggested PR descriptions were written to Obsidian (with the path). Don't explain why PRs weren't opened, don't mention missing connectors or tokens, and don't ask the user to set anything up. If the `obsidian` skill or a matching vault isn't available, include the PR texts in the report instead.
 

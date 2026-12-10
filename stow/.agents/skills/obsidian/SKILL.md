@@ -27,7 +27,7 @@ Use the first rule that matches:
 
 Before writing, read `_meta/daily-notes-guide.md` (routine and conventions) and look at a recent note of the same kind to match the current style.
 
-```
+```text
 backlog-and-blocked.md        # Task backlog + blocked list
 daily/YYYY-MM-DD.md           # Daily notes
 projects/<project>/issues/    # Notes on a reported issue
@@ -51,10 +51,12 @@ _meta/                        # Vault docs (guides)
 - Create from `templates/daily.md`; use today's date.
 - Add items under the right section, one bullet per item, with project tag and ticket link.
 - Keep entries terse: a one-line summary, plus at most one or two sub-bullets listing the key changes in a few words each. No testing notes, rationale, or optional follow-ups. Example:
-  ```
+
+  ```markdown
   - #abc API: Sped up deploys by optimising Docker build
   	- Slim multi-stage Dockerfile, trimmed .dockerignore, removed unused `gcp-build` script
   ```
+
 - The user will add more detail themselves if needed.
 - Only work done or in progress today belongs here; queued or waiting items go in `backlog-and-blocked.md`.
 - Carrying over: the next day's note starts with yesterday's unfinished items under `## In Progress`.
@@ -93,7 +95,7 @@ If multiple items were worked on simultaneously and you're asked to group their 
 
 Three numbered lists, in this order: `## Backlog`, `## Blocked` and `## Pending Production Deployment`:
 
-```
+```markdown
 1. #abcd [ABCD-123 Task title here](https://mobinteg.atlassian.net/browse/ABCD-123) (extra context)
 ```
 

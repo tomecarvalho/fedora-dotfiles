@@ -1,0 +1,20 @@
+// markdownlint-cli2 config. Run from the repo root: `npx markdownlint-cli2` (add `--fix` to autofix).
+{
+  "globs": ["**/*.md"],
+  "gitignore": true,
+  "config": {
+    "default": true,
+    // Prose is written one paragraph per line; let the editor wrap.
+    "MD013": false,
+    // Tabs inside code blocks can be meaningful (e.g. Obsidian note examples).
+    "MD010": { "code_blocks": false }
+  },
+  "overrides": [
+    {
+      // Snippets inserted into other files, not standalone documents.
+      "filter": ["stow/.agents/skills/project-hub/assets/*-pointer.md"],
+      "config": { "MD041": false },
+      "combine": "merge"
+    }
+  ]
+}

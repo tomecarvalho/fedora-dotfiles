@@ -26,9 +26,9 @@ Convert tool-specific agent instructions in the current repo (or the path given 
    - Convert Cursor `@file` references to plain relative paths.
    - Add an entry to `AGENTS.md` stating the condition, derived from the frontmatter:
      - `globs` set: "When creating or editing files matching `<globs>`, read `.agents/rules/<name>.md` first."
-     - `description` only (agent-requested): "When <description rephrased as a task condition>, read `.agents/rules/<name>.md`."
+     - `description` only (agent-requested): "When `<description rephrased as a task condition>`, read `.agents/rules/<name>.md`."
      - `alwaysApply: true`: handle as in step 3.
-     - No globs, description, or alwaysApply (manual): "Only when the user asks for <topic>, read `.agents/rules/<name>.md`."
+     - No globs, description, or alwaysApply (manual): "Only when the user asks for `<topic>`, read `.agents/rules/<name>.md`."
    - Write conditions as imperatives that the model can match from the prompt or the files being touched.
 5. **`.claude/rules/*.md`** (with or without `paths:`) -> treat like step 4, mapping `paths:` globs to the condition. Tell the user that `paths:` rules are loaded deterministically by Claude Code while the index is model-judgment, and ask whether to keep any as a Claude-only backstop.
 6. **Skills** in `.claude/skills/` or `.cursor/skills/` -> `git mv` into `.agents/skills/`. If two skills share a name with different content, ask. Then create the symlink `.claude/skills -> ../.agents/skills`.
@@ -63,7 +63,7 @@ If possible, append a commit message using the `commit-messages` skill.
 
 ## Detecting issues along the way
 
-If you detect an issue/inconsistency along the way - for example, a link whose text does not match the path - you may fix it without confirmation. In that case, include a "Resolved Issues" section at the bottom of the output. 
+If you detect an issue/inconsistency along the way - for example, a link whose text does not match the path - you may fix it without confirmation. In that case, include a "Resolved Issues" section at the bottom of the output.
 
 ## Notes
 

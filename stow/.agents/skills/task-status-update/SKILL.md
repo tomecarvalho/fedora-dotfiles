@@ -10,6 +10,7 @@ Turn the user's recent work into a short, non-technical status update they can p
 ## Inputs
 
 The user's request may contain:
+
 - **Focus**: the work to report on (e.g. "dev migration"). Use it to filter and frame the update. If absent, cover all of their work in the window.
 - **Time window**: e.g. "this morning", "yesterday", "the last 3 days", "this week".
 
@@ -21,7 +22,8 @@ Determine which project you're running in (repo root name, README, AGENTS.md tit
 
 ### 2. Read project context (only what's relevant)
 
-Skim,read don't exhaustively :
+Skim, don't read exhaustively:
+
 - `AGENTS.md`/`CLAUDE.md`, if present
 - `.cursor/` (rules and skills) - only files relevant to the focus or to understanding project structure
 - Docs directories (`docs/`, `documentation/`, `wiki/`, `notes/`, or similar) - look especially for descriptions of the project's repos, services, and environments
@@ -31,6 +33,7 @@ Goal: learn the project's vocabulary, its repos, and how the pieces relate, so t
 ### 3. Find all repos in the project
 
 Projects often span multiple repos. Identify them from:
+
 - Project docs and AGENTS.md (repo lists, architecture sections, links)
 - Sibling directories of the current repo that are git repos and match names in the docs
 - Git submodules
@@ -44,6 +47,7 @@ Parse the user's wording. If unspecified, assume based on the commits and justif
 ### 5. Gather activity
 
 For each repo, using the user's identity (`git config user.name` / `user.email`):
+
 - Commits across all local branches within the window, e.g. `git log --all --author="<email>" --since="<window>" --no-merges --format="%h %ad %s" --date=short`
 - Uncommitted/in-progress work: `git status --short` and `git diff --stat`
 - Current branch names (often indicate the task)
@@ -72,7 +76,7 @@ Read commit messages and branch names for meaning. Only open diffs when needed t
 
 ## Example output
 
-```
+```text
 Project X - since 2026-11-11
 - Dev environment migration completed; services running on the new platform
 - QA migration in progress: core services moved, test data setup remaining
