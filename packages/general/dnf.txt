@@ -1,4 +1,5 @@
 *-firmware
+7zip
 accountsservice
 adw-gtk3-theme
 alsa-sof-firmware
@@ -22,6 +23,7 @@ dux-files
 dux-greeter
 fastfetch
 fd-find
+file
 firefox
 flatpak
 fuse-libs
@@ -32,6 +34,8 @@ gnome-keyring
 gnome-keyring-pam
 i2c-tools
 ibm-plex-sans-fonts
+ImageMagick
+jq
 kernel-modules
 kernel-modules-extra
 kitty
@@ -53,12 +57,14 @@ pipewire-alsa
 pipewire-pulseaudio
 plymouth-system-theme
 plymouth-theme-spinner
+poppler-utils
 python3-neovim
 python3-virtualenv
 qbittorrent
 qt5ct
 qt6-qtmultimedia
 qt6ct
+resvg
 rfkill
 ripgrep
 seahorse
@@ -69,6 +75,7 @@ stow
 thunderbird
 tmux
 trash-cli
+udisks2
 wireplumber
 wl-clipboard
 wpa_supplicant

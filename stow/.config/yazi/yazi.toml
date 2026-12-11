@@ -1,0 +1,27 @@
+[mgr]
+ratio = [1, 3, 4]     # Wider preview pane
+sort_by = "natural"   # Natural number sorting (e.g. "2" comes before "12")
+sort_dir_first = true # Directories first
+show_hidden = true    # Show hidden files by default
+linemode = "mtime"    # Show last modified datetime
+
+# git: register the fetchers that feed the git linemode (see init.lua)
+[[plugin.prepend_fetchers]]
+url = "*"
+run = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url = "*/"
+run = "git"
+group = "git"
+
+# ouch: archive previews
+[[plugin.prepend_previewers]]
+mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}"
+run = "ouch"
+
+# piper: any command as a previewer. Example:
+# [[plugin.prepend_previewers]]
+# url = "*.csv"
+# run = 'piper -- bat -p --color=always "$1"'

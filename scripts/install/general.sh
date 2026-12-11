@@ -7,6 +7,9 @@ US_PT_KEYBOARD_LAYOUT_GITHUB_SUFFIX="tomecarvalho/us-pt-keyboard-layout.git"
 
 BLEX_MONO_NERD_FONT_URL="https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/IBMPlexMono.zip"
 
+OUCH_VERSION="0.8.3"
+OUCH_URL="https://github.com/ouch-org/ouch/releases/download/$OUCH_VERSION/ouch-x86_64-unknown-linux-gnu.tar.gz"
+
 set -euo pipefail
 
 # Default, ordered list of descriptive step names
@@ -31,6 +34,7 @@ ALL_STEPS=(
   blex_mono_nerd_font
   set_fonts_ibm_plex
   stow_apply
+  yazi_plugins
   niri_dms
   dms_greeter
   gcr_ssh_agent
@@ -491,6 +495,37 @@ plymouth_theme() {
 
 stow_apply() {
   util_stow_dir "$STOW_DIR" "$@"
+}
+
+# Installs the plugins pinned in ~/.config/yazi/package.toml (stowed by stow_apply).
+# ouch.yazi shells out to the `ouch` binary, which Fedora doesn't package.
+yazi_plugins() {
+  local prefix="[yazi_plugins]"
+
+  if ! command -v ya >/dev/null 2>&1; then
+    echo "$prefix ya (yazi) is not installed" >&2
+    return 1
+  fi
+
+  if [[ ! -f "$HOME/.config/yazi/package.toml" ]]; then
+    echo "$prefix ~/.config/yazi/package.toml not found. Run the stow_apply step first." >&2
+    return 1
+  fi
+
+  echo "$prefix Install ouch binary"
+  if command -v ouch >/dev/null 2>&1; then
+    echo "$prefix ouch is already installed at $(command -v ouch)"
+  else
+    local tmp_dir
+    tmp_dir="$(mktemp -d)"
+    curl -fsSL -o "$tmp_dir/ouch.tar.gz" "$OUCH_URL"
+    tar -xzf "$tmp_dir/ouch.tar.gz" -C "$tmp_dir"
+    sudo install -m 755 "$tmp_dir"/ouch-*/ouch /usr/local/bin/ouch
+    rm -rf "$tmp_dir"
+  fi
+
+  echo "$prefix Install Yazi plugins from package.toml"
+  ya pkg install
 }
 
 usage() {

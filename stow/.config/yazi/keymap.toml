@@ -1,0 +1,30 @@
+[mgr]
+prepend_keymap = [
+  # smart-enter: l opens a file, or enters a directory
+  { on = "l", run = "plugin smart-enter", desc = "Enter dir or open file" },
+
+  # smart-filter: filter as you type, auto-enters when only one dir matches
+  { on = "F", run = "plugin smart-filter", desc = "Smart filter" },
+
+  # jump-to-char: jump to the next file starting with the typed character
+  { on = "f", run = "plugin jump-to-char", desc = "Jump to char" },
+
+  # toggle-pane: maximize/restore the preview pane (max-preview was folded into this plugin)
+  { on = "T", run = "plugin toggle-pane max-preview", desc = "Maximize preview" },
+
+  # ouch: compress selected files (format follows the output file extension)
+  { on = "C", run = "plugin ouch", desc = "Compress with ouch" },
+
+  # chmod: change permissions of selected files
+  { on = ["c", "m"], run = "plugin chmod", desc = "Chmod selected" },
+
+  # diff: diff the hovered file against the selected one
+  # (not <C-d>, which Yazi uses to scroll half a page down)
+  { on = "<C-x>", run = "plugin diff", desc = "Diff selected with hovered" },
+
+  # mount: manage disks (mount/unmount/eject)
+  { on = "M", run = "plugin mount", desc = "Mount manager" },
+
+  # open a shell in the current directory (blocks until you exit it)
+  { on = "!", run = 'shell "$SHELL" --block', desc = "Open shell here" },
+]
