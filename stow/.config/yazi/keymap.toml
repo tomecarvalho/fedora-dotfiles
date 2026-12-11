@@ -10,7 +10,7 @@ prepend_keymap = [
   { on = "f", run = "plugin jump-to-char", desc = "Jump to char" },
 
   # toggle-pane: maximize/restore the preview pane (max-preview was folded into this plugin)
-  { on = "T", run = "plugin toggle-pane max-preview", desc = "Maximize preview" },
+  { on = "T", run = "plugin toggle-pane max-preview", desc = "Maximise preview" },
 
   # ouch: compress selected files (format follows the output file extension)
   { on = "C", run = "plugin ouch", desc = "Compress with ouch" },
