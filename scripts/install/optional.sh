@@ -7,10 +7,15 @@ set -euo pipefail
 ALL_STEPS=(
   jellyfin
   vscode_install
+  vm_install
 )
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PKGS_DIR="$SCRIPT_DIR/../../packages"
+VM_PKGS_DIR="$PKGS_DIR/vm"
 
+# shellcheck source=../utils/packages.sh
+source "$SCRIPT_DIR/../utils/packages.sh"
 # shellcheck source=../utils/steps.sh
 source "$SCRIPT_DIR/../utils/steps.sh"
 
@@ -64,6 +69,19 @@ vscode_install() {
   echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo >/dev/null
   echo "$prefix Install VS Code"
   sudo dnf in -y code
+}
+
+vm_install() {
+  local prefix="[vm_install]"
+
+  echo "$prefix Install VM packages"
+
+  local pkg_file="$VM_PKGS_DIR/dnf.txt"
+  local -a packages
+  util_read_package_array "$pkg_file" packages || return 1
+
+  echo "$prefix Installing ${#packages[@]} package(s) with dnf..."
+  sudo dnf in -y "${packages[@]}"
 }
 
 usage() {
