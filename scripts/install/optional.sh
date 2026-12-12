@@ -82,6 +82,9 @@ vm_install() {
 
   echo "$prefix Installing ${#packages[@]} package(s) with dnf..."
   sudo dnf in -y "${packages[@]}"
+
+  echo "$prefix Enable and start libvirt"
+  sudo systemctl enable --now libvirtd
 }
 
 usage() {
