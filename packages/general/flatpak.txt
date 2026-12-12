@@ -1,5 +1,6 @@
 com.obsproject.Studio
 com.stremio.Stremio
 md.obsidian.Obsidian
+no.mifi.losslesscut
 org.localsend.localsend_app
 org.signal.Signal
