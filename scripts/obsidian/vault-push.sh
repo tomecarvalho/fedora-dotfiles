@@ -35,12 +35,17 @@ for n in "${names[@]}"; do
     continue
   }
 
-  # Push the current branch and set upstream
-  git -C "$vault" push -q -u origin HEAD || echo "Push failed: $n" >&2
+  # Remote state before pushing (empty if the branch isn't on the remote yet)
+  before=$(git -C "$vault" rev-parse -q --verify "refs/remotes/origin/$branch")
 
-  # Print success message with the current branch and say whether anything was pushed
-  
-  if git -C "$vault" log origin/"$branch"..HEAD --oneline | grep -q .; then
+  # Push the current branch and set upstream
+  git -C "$vault" push -q -u origin HEAD || {
+    echo "Push failed: $n" >&2
+    continue
+  }
+
+  # The push updates origin/<branch>, so compare against its previous state
+  if [ "$before" != "$(git -C "$vault" rev-parse HEAD)" ]; then
     echo "Pushed"
   else
     echo "No changes to push"
