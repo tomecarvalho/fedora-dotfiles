@@ -1,7 +1,7 @@
 {
   "currentThemeName": "custom",
   "currentThemeCategory": "custom",
-  "customThemeFile": "/home/tomec/fedora-dotfiles/themes/kanagawa/dank-material-shell/kanagawa.json",
+  "customThemeFile": "/home/tomec/fedora-dotfiles/themes/kanagawa/dms/kanagawa.json",
   "registryThemeVariants": {
     "kanagawa": {
       "dark": {
@@ -11,7 +11,7 @@
     }
   },
   "matugenTargetMonitor": "eDP-1",
-  "popupTransparency": 0.75,
+  "popupTransparency": 1,
   "floatingWindowSyncGlobal": true,
   "floatingWindowTransparency": 0.75,
   "floatingWindowForegroundTransparency": 0.75,
@@ -23,8 +23,8 @@
   "keyboardLayouts": "us_pt",
   "keyboardNumlock": true,
   "barElevationEnabled": false,
-  "blurEnabled": true,
-  "foregroundLayerTransparency": 0.75,
+  "blurEnabled": false,
+  "foregroundLayerTransparency": 1,
   "controlCenterWidgets": [
     {
       "id": "user",
@@ -1149,3 +1149,4 @@
   "blurStrength": 0,
   "matugenTemplateKcolorscheme": true
 }
+
