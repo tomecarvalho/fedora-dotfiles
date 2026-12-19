@@ -14,6 +14,9 @@ input {
         natural-scroll
         dwt
     }
+    touch {
+        map-to-output "eDP-1"
+    }
     keyboard {
         xkb {
             layout "us_pt"

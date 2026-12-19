@@ -125,7 +125,7 @@
     {
       "id": "darkMode",
       "enabled": true,
-      "w": 1.5,
+      "w": 1,
       "h": 1,
       "col": 4,
       "row": 5,
@@ -160,9 +160,18 @@
     {
       "id": "nightMode",
       "enabled": true,
-      "w": 1.5,
+      "w": 1,
       "h": 1,
-      "col": 5.5,
+      "col": 5,
+      "row": 5,
+      "small": true
+    },
+    {
+      "id": "airplaneMode",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "col": 6,
       "row": 5,
       "small": true
     }
@@ -307,9 +316,9 @@
         {
           "id": "focusedWindow",
           "enabled": true,
-          "focusedWindowCompactMode": false,
           "focusedWindowShowIcon": true,
-          "focusedWindowSize": 3
+          "focusedWindowSize": 3,
+          "focusedWindowShowAppName": true
         }
       ],
       "centerWidgets": [
@@ -372,10 +381,17 @@
           "showScreenSharingIcon": false
         },
         {
-          "id": "gpuTemp",
+          "id": "sysmon",
           "enabled": false,
-          "selectedGpuIndex": 0,
-          "pciId": "10de:2f58"
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "gpu:10de:2f58",
+              "vals": [
+                "temp"
+              ]
+            }
+          ]
         }
       ],
       "spacing": 0,
@@ -732,7 +748,7 @@
       "allowWithoutTrigger": true
     },
     "dms_settings_search": {
-      "allowWithoutTrigger": false
+      "allowWithoutTrigger": true
     },
     "dms_clipboard_search": {
       "allowWithoutTrigger": false
@@ -759,8 +775,8 @@
     "niriWindows"
   ],
   "barInsetPaddingSyncAll": true,
-  "configVersion": 42,
-  "radiusStrength": 38,
+  "configVersion": 52,
+  "radiusStrength": 32,
   "blurBorderEnabled": true,
   "dockConfigs": [
     {
@@ -790,10 +806,12 @@
       "smartAutoHide": true,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": true,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -1138,7 +1156,6 @@
       }
     }
   ],
-  "animationDuration": 250,
   "springBounce": 1,
   "enableRippleEffects": true,
   "batteryChargeLimit": 80,
@@ -1147,6 +1164,12 @@
   "blurLayerOutlineOpacity": 0,
   "blurForegroundLayers": true,
   "blurStrength": 0,
-  "matugenTemplateKcolorscheme": true
+  "matugenTemplateKcolorscheme": true,
+  "motionDuration": 0,
+  "controlCenterColumns": 8,
+  "matugenChromiumPolicy": false,
+  "interfaceStyle": "expressive",
+  "screenCornersEnabled": false,
+  "settingsWindowLayout": "integrated",
+  "touchscreenMapToOutput": "eDP-1"
 }
-
