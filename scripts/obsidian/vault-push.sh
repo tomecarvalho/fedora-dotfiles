@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Commits and pushes vaults. Usage: vault-push [vault-name ...]  (default: all)
+# Commits and pushes vaults. Usage: vault-push [-m message ...] [vault-name ...]
+#   -m, --message  Commit message (default: "Manual <date>"). Can be repeated;
+#                  each one becomes a paragraph, like `git commit -m`.
+#   vault-name     Vaults to push (default: all)
 
 # Find vaults.yaml next to the real script (resolves the ~/.local/bin symlink)
 # vaults.yaml plus drop-ins (see lib.sh)
@@ -15,8 +18,31 @@ root=$(yq '.root' <<<"$config")
 root="${root/#\~/$HOME}"
 root="${root/#\~/$HOME}"
 
+message=()
+names=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+  -m | --message)
+    [ -n "${2:-}" ] || {
+      echo "$1 needs a message" >&2
+      exit 1
+    }
+    message+=(-m "$2")
+    shift 2
+    ;;
+  -*)
+    echo "unknown option: $1" >&2
+    exit 1
+    ;;
+  *)
+    names+=("$1")
+    shift
+    ;;
+  esac
+done
+[ ${#message[@]} -eq 0 ] && message=(-m "Manual $(date -Is)")
+
 # Use the names given as arguments, otherwise every vault in the YAML
-names=("$@")
 [ ${#names[@]} -eq 0 ] && mapfile -t names < <(yq '.vaults[].name' <<<"$config")
 
 for n in "${names[@]}"; do
@@ -27,7 +53,7 @@ for n in "${names[@]}"; do
 
   # Stage everything; commit only if something changed
   git -C "$vault" add -A
-  git -C "$vault" diff --cached --quiet || git -C "$vault" commit -qm "Manual $(date -Is)"
+  git -C "$vault" diff --cached --quiet || git -C "$vault" commit -q "${message[@]}"
 
   # Skip vaults with no commits yet (e.g. still empty)
   git -C "$vault" rev-parse HEAD &>/dev/null || {
