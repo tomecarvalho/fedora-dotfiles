@@ -1175,5 +1175,6 @@
   "settingsWindowLayout": "integrated",
   "touchscreenMapToOutput": "eDP-1",
   "hyprlandTilingLayout": "scrolling",
-  "hyprlandScrollingFullscreenOneColumn": false
+  "hyprlandScrollingFullscreenOneColumn": false,
+  "hyprlandLayoutGapsOverride": 1
 }

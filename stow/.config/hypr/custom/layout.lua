@@ -1,5 +1,10 @@
 -- The scrolling layout itself is selected by DMS (dms/layout.lua).
 hl.config({
+	general = {
+		-- The scrolling layout adds gaps_in (1, set by DMS) to the left and right screen edges only,
+		-- so top and bottom need 1 more to look even.
+		gaps_out = { top = 2, right = 1, bottom = 2, left = 1 },
+	},
 	scrolling = {
 		-- Just under 1/3, 1/2 and 2/3: when columns add up to exactly 100%, Hyprland 0.57.2 keeps a
 		-- stale scroll offset after expelling a window, which leaves empty space on the left.
