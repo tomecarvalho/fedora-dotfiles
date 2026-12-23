@@ -42,11 +42,18 @@ output_for() {
   DEVICE="$1" yq -r '.devices[strenv(DEVICE)].output // ""' "$config"
 }
 
+# Print a JSON object keyed by the active outputs' names.
+active_outputs() {
+  if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+    hyprctl monitors -j | jq 'map({(.name): .}) | add // {}'
+  else
+    niri msg -j outputs
+  fi
+}
+
 # Bail out early if the config can't be read.
 command -v yq >/dev/null 2>&1 ||
   { notify "Brightness: yq is unavailable"; exit 1; }
-command -v niri >/dev/null 2>&1 ||
-  { notify "Brightness: niri is unavailable"; exit 1; }
 command -v jq >/dev/null 2>&1 ||
   { notify "Brightness: jq is unavailable"; exit 1; }
 [ -r "$config" ] || { notify "Brightness: missing config" "$config"; exit 1; }
@@ -77,11 +84,11 @@ else
   printf '%s\n' "$presets" | grep -qx -- "$target" || { notify "Brightness: unknown preset" "$target"; exit 1; }
 fi
 
-# Ask DMS which brightness devices exist right now, and Niri which displays
-# are active. DMS may retain an unplugged DDC device, so active outputs are
+# Ask DMS which brightness devices exist right now, and the compositor
+# which displays are active. DMS may retain an unplugged DDC device, so active outputs are
 # the source of truth for notification membership.
 devices=$(dms ipc call brightness list 2>/dev/null)
-outputs=$(niri msg -j outputs 2>/dev/null) || {
+outputs=$(active_outputs 2>/dev/null) || {
   notify "Brightness: could not query displays"
   exit 1
 }

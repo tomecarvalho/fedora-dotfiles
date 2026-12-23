@@ -2,7 +2,7 @@
 
 Fedora Linux dotfiles and post-install scripts, to be applied following a minimal installation via the [Fedora Everything](https://fedoraproject.org/misc/#everything) installer.
 
-- Window manager: [Niri](https://github.com/niri-wm/niri)
+- Window managers: [Niri](https://github.com/niri-wm/niri), [Hyprland](https://hypr.land/)
 - Shell: [Dux Modular Shell](https://duxlabs.dev/)
 
 Initial Fedora version: 45.

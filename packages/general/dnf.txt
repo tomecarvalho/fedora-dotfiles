@@ -32,6 +32,8 @@ gdu
 git
 gnome-keyring
 gnome-keyring-pam
+hyprland
+hyprland-guiutils
 i2c-tools
 ibm-plex-sans-fonts
 ImageMagick
@@ -81,6 +83,7 @@ wl-clipboard
 wpa_supplicant
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
+xdg-desktop-portal-hyprland
 xwayland-satellite
 yazi
 ydotool

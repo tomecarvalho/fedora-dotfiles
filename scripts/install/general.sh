@@ -36,6 +36,7 @@ ALL_STEPS=(
   stow_apply
   yazi_plugins
   niri_dms
+  hyprland_dms
   dms_greeter
   gcr_ssh_agent
   node_install
@@ -226,6 +227,14 @@ niri_dms() {
 
   echo "$prefix Enable and start the Dsearch user indexer"
   systemctl --user enable --now dsearch.service
+}
+
+hyprland_dms() {
+  local prefix="[hyprland_dms]"
+
+  echo "$prefix Attach DMS and XDG autostart to the Hyprland user session"
+  systemctl --user daemon-reload
+  systemctl --user add-wants hyprland-session.target dms xdg-desktop-autostart.target
 }
 
 dms_greeter() {

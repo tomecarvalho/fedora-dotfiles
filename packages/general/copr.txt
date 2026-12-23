@@ -2,3 +2,4 @@ dejan/lazygit
 duxlabs/dms
 duxlabs/dux-repo
 lihaohong/yazi
+nett00n/hyprland

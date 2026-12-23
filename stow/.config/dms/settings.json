@@ -799,6 +799,7 @@
       "spacing": 8,
       "itemSpacing": 4,
       "margin": 8,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": false,
@@ -974,7 +975,8 @@
   "dashTabsEvenlySpaced": true,
   "dashTabPosition": "auto",
   "dmsWindowsFloatingSeeded": [
-    "niri"
+    "niri",
+    "hyprland"
   ],
   "desktopWidgetInstances": [],
   "lockScreenWidgetInstances": [
@@ -1171,5 +1173,7 @@
   "interfaceStyle": "expressive",
   "screenCornersEnabled": false,
   "settingsWindowLayout": "integrated",
-  "touchscreenMapToOutput": "eDP-1"
+  "touchscreenMapToOutput": "eDP-1",
+  "hyprlandTilingLayout": "scrolling",
+  "hyprlandScrollingFullscreenOneColumn": false
 }
