@@ -1176,5 +1176,11 @@
   "touchscreenMapToOutput": "eDP-1",
   "hyprlandTilingLayout": "scrolling",
   "hyprlandScrollingFullscreenOneColumn": false,
-  "hyprlandLayoutGapsOverride": 1
+  "hyprlandLayoutGapsOverride": 1,
+  "hyprlandGlowEnabled": false,
+  "hyprlandWobbleEnabled": false,
+  "hyprlandMotionBlurEnabled": false,
+  "hyprlandBlurVariant": "kawase",
+  "hyprlandGroupbarBlur": false,
+  "hyprlandGroupbarTextPadding": 0
 }

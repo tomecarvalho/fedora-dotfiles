@@ -16,20 +16,17 @@ hl.config({
 	},
 	group = {
 		groupbar = {
-			-- Filled tabs instead of a title over the wallpaper with a thin line under it.
-			-- The fill colors come from DMS (dms/colors.lua).
-			gradients = true,
-			indicator_height = 0,
-			height = 18,
+			-- niri-like tab indicator: a thin line per tab, without titles. Hyprland can only place it on top.
+			-- The colors come from DMS (dms/colors.lua).
+			gradients = false,
+			render_titles = false,
+			indicator_height = 4,
+			indicator_gap = 0,
 			gaps_in = 4,
-			gaps_out = 4,
-			gradient_rounding = 6,
-			gradient_round_only_edges = false,
-			font_size = 12,
-			font_weight_active = "semibold",
-			text_padding = 10,
-			text_color = "rgb(1f1f28)",
-			text_color_inactive = "rgb(ffffff)",
+			gaps_out = 2,
+			-- In physical pixels, and the ends turn pointy above indicator_height * monitor scale / 2.
+			rounding = 2,
+			round_only_edges = false,
 		},
 	},
 	binds = {
