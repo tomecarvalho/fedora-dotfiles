@@ -34,3 +34,7 @@ hl.config({
 		scroll_event_delay = 150,
 	},
 })
+
+-- Switch tabs instantly: the crossfade makes both windows see-through, showing the wallpaper.
+-- fadeSwitch otherwise only fades between active_opacity and inactive_opacity, which are equal.
+hl.animation({ leaf = "fadeSwitch", enabled = false })
