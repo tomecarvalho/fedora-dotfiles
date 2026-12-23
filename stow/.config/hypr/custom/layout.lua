@@ -9,6 +9,24 @@ hl.config({
 		wrap_focus = false,
 		wrap_swapcol = false,
 	},
+	group = {
+		groupbar = {
+			-- Filled tabs instead of a title over the wallpaper with a thin line under it.
+			-- The fill colors come from DMS (dms/colors.lua).
+			gradients = true,
+			indicator_height = 0,
+			height = 18,
+			gaps_in = 4,
+			gaps_out = 4,
+			gradient_rounding = 6,
+			gradient_round_only_edges = false,
+			font_size = 12,
+			font_weight_active = "semibold",
+			text_padding = 10,
+			text_color = "rgb(1f1f28)",
+			text_color_inactive = "rgb(ffffff)",
+		},
+	},
 	binds = {
 		-- Cooldown of the mouse wheel binds, in ms
 		scroll_event_delay = 150,
