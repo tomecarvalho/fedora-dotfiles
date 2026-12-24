@@ -92,6 +92,7 @@ require("dms.windowrules")
 require("custom.layout")
 require("custom.windowrules")
 require("custom.recent-windows")
+require("custom.xwayland")
 
 -- Machine- or layer-specific config (e.g. stowed by another dotfiles repo).
 if package.searchpath("local", package.path) then

@@ -84,6 +84,7 @@ wpa_supplicant
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland
+xrdb
 xwayland-satellite
 yazi
 ydotool
