@@ -67,8 +67,9 @@ hl.window_rule({
 	pin = true,
 })
 hl.window_rule({
-	match = { class = "^(firefox)$", title = "^(Picture-in-Picture)$" },
+	match = { class = "^(.*firefox)$", title = "^(Picture-in-Picture)$" },
 	float = true,
+	pin = true,
 })
 hl.window_rule({ match = { class = "^(zoom)$" }, float = true })
 hl.layer_rule({ match = { namespace = "^(quickshell)$" }, no_anim = true })
