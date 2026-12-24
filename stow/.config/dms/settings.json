@@ -1190,5 +1190,9 @@
   "hyprlandMotionBlurEnabled": false,
   "hyprlandBlurVariant": "kawase",
   "hyprlandGroupbarBlur": false,
-  "hyprlandGroupbarTextPadding": 0
+  "hyprlandGroupbarTextPadding": 0,
+  "batteryMonitorTimeout": 180,
+  "batteryLockTimeout": 300,
+  "batterySuspendTimeout": 900,
+  "lockBeforeSuspend": true
 }

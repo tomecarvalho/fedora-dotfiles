@@ -41,6 +41,7 @@ hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("dms ipc call notifications clearAl
 hl.unbind("SUPER + CTRL + N")
 hl.bind("SUPER + CTRL + N", hl.dsp.exec_cmd("dms ipc call notifications toggleDoNotDisturb"), { description = "Toggle Do Not Disturb" })
 hl.bind("SUPER + BackSpace", hl.dsp.exec_cmd("dms ipc call powermenu toggle"), { description = "Power Menu: Toggle" })
+hl.bind("SUPER + ALT + BackSpace", hl.dsp.exec_cmd("dms ipc call lock lock"), { description = "Lock" })
 hl.unbind("SUPER + SHIFT + W")
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("dms ipc call window-rules toggle"), { description = "Create window rule" })
 hl.bind("SUPER + ALT + slash", hl.dsp.exec_cmd("dms ipc call keybinds toggle hyprland"), { description = "Keybind cheatsheet" })
