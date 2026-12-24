@@ -1,0 +1,123 @@
+{
+  "id": "githubPrimer",
+  "name": "GitHub",
+  "version": "1.0.0",
+  "author": "GitHub (Primer palette)",
+  "description": "GitHub Dark Dimmed, Dark Default and Light Default",
+  "dark": {},
+  "light": {},
+  "variants": {
+    "type": "multi",
+    "defaults": {
+      "dark": {
+        "flavor": "dimmed",
+        "accent": "blue"
+      },
+      "light": {
+        "flavor": "light",
+        "accent": "blue"
+      }
+    },
+    "flavors": [
+      {
+        "id": "dimmed",
+        "name": "Dimmed",
+        "dark": {
+          "surface": "#151b23",
+          "surfaceText": "#d1d7e0",
+          "surfaceVariant": "#2a313c",
+          "surfaceVariantText": "#9198a1",
+          "background": "#151b23",
+          "backgroundText": "#d1d7e0",
+          "outline": "#656c76",
+          "surfaceContainerLowest": "#0f141a",
+          "surfaceContainerLow": "#1c232b",
+          "surfaceContainer": "#212830",
+          "surfaceContainerHigh": "#2a313c",
+          "surfaceContainerHighest": "#3d444d",
+          "secondaryContainer": "#314866",
+          "error": "#e5534b",
+          "errorText": "#ffffff",
+          "warning": "#c69026",
+          "info": "#478be6"
+        }
+      },
+      {
+        "id": "default",
+        "name": "Default",
+        "dark": {
+          "surface": "#0d1117",
+          "surfaceText": "#f0f6fc",
+          "surfaceVariant": "#212830",
+          "surfaceVariantText": "#9198a1",
+          "background": "#0d1117",
+          "backgroundText": "#f0f6fc",
+          "outline": "#656c76",
+          "surfaceContainerLowest": "#010409",
+          "surfaceContainerLow": "#0d1117",
+          "surfaceContainer": "#151b23",
+          "surfaceContainerHigh": "#212830",
+          "surfaceContainerHighest": "#2a313c",
+          "secondaryContainer": "#2a4362",
+          "error": "#f85149",
+          "errorText": "#ffffff",
+          "warning": "#d29922",
+          "info": "#4493f8"
+        }
+      },
+      {
+        "id": "light",
+        "name": "Light",
+        "light": {
+          "surface": "#ffffff",
+          "surfaceText": "#1f2328",
+          "surfaceVariant": "#eff2f5",
+          "surfaceVariantText": "#59636e",
+          "background": "#ffffff",
+          "backgroundText": "#1f2328",
+          "outline": "#818b98",
+          "surfaceContainerLowest": "#ffffff",
+          "surfaceContainerLow": "#ffffff",
+          "surfaceContainer": "#f6f8fa",
+          "surfaceContainerHigh": "#eff2f5",
+          "surfaceContainerHighest": "#e6eaef",
+          "secondaryContainer": "#c6d9f0",
+          "error": "#cf222e",
+          "errorText": "#ffffff",
+          "warning": "#9a6700",
+          "info": "#0969da"
+        }
+      }
+    ],
+    "accents": [
+      {
+        "id": "blue",
+        "name": "Blue",
+        "dimmed": {
+          "primary": "#478be6",
+          "primaryText": "#ffffff",
+          "primaryContainer": "#264a78",
+          "secondary": "#96d0ff",
+          "secondaryText": "#1c232b",
+          "surfaceTint": "#478be6"
+        },
+        "default": {
+          "primary": "#4493f8",
+          "primaryText": "#0d1117",
+          "primaryContainer": "#1b3f70",
+          "secondary": "#a5d6ff",
+          "secondaryText": "#0d1117",
+          "surfaceTint": "#4493f8"
+        },
+        "light": {
+          "primary": "#0969da",
+          "primaryText": "#ffffff",
+          "primaryContainer": "#ddf4ff",
+          "secondary": "#0550ae",
+          "secondaryText": "#ffffff",
+          "surfaceTint": "#0969da"
+        }
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 {
   "name": "adwaita-code",
   "displayName": "Adwaita Code",
-  "description": "libadwaita greys and muted accents, with VS Code's Dark+ and Light+ syntax highlighting",
-  "version": "1.2.0",
+  "description": "libadwaita greys and a soft blue accent, with VS Code's Dark+ and Light+ syntax highlighting",
+  "version": "1.3.0",
   "publisher": "tomecarvalho",
   "license": "MIT",
   "engines": { "vscode": "^1.77.0" },

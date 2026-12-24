@@ -1,4 +1,4 @@
--- Adwaita Code: libadwaita greys and muted accents, with VS Code's default syntax highlighting
+-- Adwaita Code: libadwaita greys and a soft blue accent, with VS Code's default syntax highlighting
 -- Matching DMS and VS Code themes: ~/fedora-dotfiles/themes/adwaita-code
 
 local function lualine_theme()
@@ -17,7 +17,7 @@ local function lualine_theme()
   end
 
   return {
-    normal = mode("#8eaed1", "#43668a"),
+    normal = mode("#699edf", "#356aab"),
     insert = mode("#93b693", "#496e4a"),
     visual = mode("#b4a1cb", "#6c5984"),
     replace = mode("#cf9c9b", "#875353"),
@@ -50,9 +50,9 @@ return {
         d_gray_20 = "#3e3e43",
         d_gray_40 = "#3a3a3e",
         d_gray_50 = "#4a4a4f",
-        d_blue_20 = "#4e5764", -- selected completion item
-        d_blue_40 = "#3f4955", -- selection
-        d_blue_90 = "#a5c3e4", -- completion match
+        d_blue_20 = "#425269", -- selected completion item
+        d_blue_40 = "#344459", -- selection
+        d_blue_90 = "#8abbf6", -- completion match
         -- Light (l_*)
         l_white_10 = "#fafafb",
         l_white_20 = "#fafafb",
@@ -61,8 +61,8 @@ return {
         l_gray_120 = "#ebebed",
         l_gray_130 = "#e0e0e3",
         l_gray_140 = "#f3f3f5",
-        l_blue_80 = "#43668a", -- completion match
-        l_blue_120 = "#cfdbe8", -- selection
+        l_blue_80 = "#356aab", -- completion match
+        l_blue_120 = "#ccdaea", -- selection
         -- Light+ colours that the plugin deviates from
         l_green_40 = "#267f99", -- types
         l_blue_70 = "#0070c1", -- constants
@@ -73,6 +73,7 @@ return {
         -- As in VS Code, variables are light blue (dark blue in light mode) and constructors look like types
         ["@variable"] = { link = "@variable.member" },
         ["@constructor"] = { link = "@type" },
+        ["@constructor.lua"] = { link = "@punctuation.bracket" }, -- table braces
       },
     },
   },

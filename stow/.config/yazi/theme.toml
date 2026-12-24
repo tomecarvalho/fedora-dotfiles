@@ -1,0 +1,4 @@
+# Syntax highlighting in previews, matching Neovim and VS Code (see ~/fedora-dotfiles/themes/adwaita-code)
+[flavor]
+dark = "adwaita-code-dark"
+light = "adwaita-code-light"
