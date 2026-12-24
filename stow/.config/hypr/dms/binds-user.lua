@@ -261,8 +261,12 @@ hl.bind("CTRL + XF86Launch1", hl.dsp.exec_cmd("dms screenshot full"), { descript
 hl.bind("ALT + XF86Launch1", hl.dsp.exec_cmd("dms screenshot window"), { description = "Screenshot: Window" })
 
 -- Scratchpad (no niri equivalent)
-hl.bind("SUPER + ALT + S", hl.dsp.workspace.toggle_special(), { description = "Toggle scratchpad" })
+hl.unbind("SUPER + Y")
+hl.bind("SUPER + Y", hl.dsp.workspace.toggle_special(), { description = "Toggle scratchpad" })
+hl.bind("SUPER + SHIFT + Y", actions.move_to_or_from_scratchpad, { description = "Move window to/from scratchpad" })
 
 -- Stock binds without a purpose here
 hl.unbind("SUPER + CTRL + F")
 hl.unbind("SUPER + SHIFT + P")
+hl.unbind("SUPER + SHIFT + S")
+hl.unbind("SUPER + CTRL + S")

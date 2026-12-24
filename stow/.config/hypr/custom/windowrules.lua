@@ -1,5 +1,6 @@
 -- Apps that open as full-width columns, ported from the niri window rules.
 for _, class in ipairs({
+	"com\\.anthropic\\.Claude",
 	"com\\.microsoft\\.VSCode",
 	"cursor",
 	"org\\.mozilla\\.firefox",

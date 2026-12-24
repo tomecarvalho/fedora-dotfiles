@@ -385,6 +385,20 @@ function actions.move_workspace(step)
 	end
 end
 
+-- Sends the focused window to the scratchpad, or brings it back to the current workspace.
+function actions.move_to_or_from_scratchpad()
+	local window = hl.get_active_window()
+	if not window then
+		return
+	end
+
+	if window.workspace.special then
+		hl.dispatch(hl.dsp.window.move({ workspace = "+0" }))
+	else
+		hl.dispatch(hl.dsp.window.move({ workspace = "special", follow = false }))
+	end
+end
+
 -- Lets apps such as remote desktops and VMs grab Hyprland's keybinds, or stops them from doing so.
 function actions.toggle_shortcuts_inhibit()
 	local blocked = hl.get_config("binds.disable_keybind_grabbing")
