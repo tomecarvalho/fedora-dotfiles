@@ -18,7 +18,8 @@ hl.config({
 		-- empty inherits XKB_DEFAULT_LAYOUT (libxkbcommon), falls back to "us"
 		kb_layout = "",
 		numlock_by_default = true,
-		follow_mouse = 0,
+		-- Scroll windows under the cursor without focusing them, click to focus
+		follow_mouse = 2,
 		-- dms/input.lua is required later and wins per key
 		touchpad = {
 			tap_to_click = true,
