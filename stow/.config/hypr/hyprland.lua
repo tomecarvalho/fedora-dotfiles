@@ -46,6 +46,10 @@ hl.config({
 			offset = "0 5",
 			color = "rgba(00000070)",
 		},
+		-- On by default. It also blurs the transparent shadow margins of X11 menus (e.g. Claude Desktop's).
+		blur = {
+			enabled = false,
+		},
 	},
 	misc = {
 		disable_hyprland_logo = true,
