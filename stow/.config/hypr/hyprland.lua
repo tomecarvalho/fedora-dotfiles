@@ -12,6 +12,9 @@ end)
 -- Passed on to systemd, and so to DMS and the apps it launches, by the startup hook above.
 hl.env("EDITOR", "nvim")
 hl.env("TERMINAL", "kitty")
+-- GCR SSH agent (gcr-ssh-agent.socket). It only sets this in systemd's environment, which
+-- niri-session imports but start-hyprland doesn't, so apps launched by binds would lack it.
+hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/gcr/ssh")
 
 hl.config({
 	input = {
