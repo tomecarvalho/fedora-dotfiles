@@ -311,7 +311,13 @@
           "showOccupiedWorkspacesOnly": true,
           "workspaceUnfocusedMonitorSeparateAppearance": true,
           "workspaceUnfocusedMonitorColorMode": "secondary",
-          "workspaceUnfocusedMonitorFocusedCustomColor": "#822196f3"
+          "workspaceUnfocusedMonitorFocusedCustomColor": "#822196f3",
+          "workspaceIndicatorStyle": "pills",
+          "workspaceIndicatorCompact": false,
+          "showWorkspaceName": false,
+          "showSpecialWorkspaces": false,
+          "showEmptyWorkspaces": true,
+          "workspaceFollowFocus": false
         },
         {
           "id": "focusedWindow",
@@ -518,7 +524,9 @@
           "showOccupiedWorkspacesOnly": true,
           "workspaceUnfocusedMonitorSeparateAppearance": true,
           "workspaceUnfocusedMonitorColorMode": "secondary",
-          "workspaceUnfocusedMonitorFocusedCustomColor": "#822196f3"
+          "workspaceUnfocusedMonitorFocusedCustomColor": "#822196f3",
+          "workspaceFollowFocus": false,
+          "groupActiveWorkspaceApps": false
         },
         {
           "id": "focusedWindow",
