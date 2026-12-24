@@ -1,14 +1,28 @@
 {
   "currentThemeName": "custom",
   "currentThemeCategory": "custom",
-  "customThemeFile": "/home/tomec/fedora-dotfiles/themes/kanagawa/dms/kanagawa.json",
+  "customThemeFile": "/home/tomec/fedora-dotfiles/themes/adwaita-code/dms/adwaita-code.json",
   "registryThemeVariants": {
     "kanagawa": {
       "dark": {
         "flavor": "wave",
         "accent": "blue"
       }
-    }
+    },
+    "gnomeAdwaita": "slate",
+    "deepmono": {
+      "dark": {
+        "flavor": "mono",
+        "accent": "graphite"
+      }
+    },
+    "githubPrimer": {
+      "dark": {
+        "flavor": "dimmed",
+        "accent": "blue"
+      }
+    },
+    "adwaitaCode": "blue"
   },
   "matugenTargetMonitor": "eDP-1",
   "popupTransparency": 1,
@@ -1194,5 +1208,6 @@
   "batteryMonitorTimeout": 180,
   "batteryLockTimeout": 300,
   "batterySuspendTimeout": 900,
-  "lockBeforeSuspend": true
+  "lockBeforeSuspend": true,
+  "reduceMotion": false
 }

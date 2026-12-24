@@ -1,0 +1,16 @@
+{
+  "name": "adwaita-code",
+  "displayName": "Adwaita Code",
+  "description": "libadwaita greys and muted accents, with VS Code's Dark+ and Light+ syntax highlighting",
+  "version": "1.2.0",
+  "publisher": "tomecarvalho",
+  "license": "MIT",
+  "engines": { "vscode": "^1.77.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Adwaita Code Dark", "uiTheme": "vs-dark", "path": "./themes/adwaita-code-dark.json" },
+      { "label": "Adwaita Code Light", "uiTheme": "vs", "path": "./themes/adwaita-code-light.json" }
+    ]
+  }
+}
