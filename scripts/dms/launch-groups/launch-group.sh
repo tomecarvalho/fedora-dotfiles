@@ -49,7 +49,7 @@ group=${1:-}
 
 matches=$(GROUP="$group" PROFILE="$profile" yq -r '
   .groups[strenv(GROUP)].displays[strenv(PROFILE)][] |
-  [.app_id, .output, (.workspace | tostring), .command, (.reuse | tostring)] | @tsv
+  [.app_id, .output, (.workspace | tostring), .command, (.reuse | tostring)] | join("\t")
 ' "$config" 2>/dev/null) ||
   die "could not read display profile '$profile' for group '$group' from $config"
 [ -n "$matches" ] ||
