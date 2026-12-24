@@ -74,6 +74,7 @@ hl.window_rule({
 hl.window_rule({ match = { class = "^(zoom)$" }, float = true })
 hl.layer_rule({ match = { namespace = "^(quickshell)$" }, no_anim = true })
 hl.layer_rule({ match = { namespace = "^dms:.*" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "^dms:notification-popup$" }, no_screen_share = true })
 
 require("dms.colors")
 -- Device-specific and not versioned, so it's missing until DMS generates it.
