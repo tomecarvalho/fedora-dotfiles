@@ -1,4 +1,4 @@
-# Output names come from `niri msg -j outputs`.
+# Works on Niri and Hyprland. Output names come from `niri msg -j outputs` or `hyprctl monitors`.
 
 # Icon names are available under /usr/share/icons and ~/.local/share/icons.
 # List them with: find /usr/share/icons ~/.local/share/icons -type f
@@ -16,7 +16,7 @@
 #         - app_id: '<regex>'
 #           reuse: <true|false>   # focus an existing window instead of launching
 #           output: <output>
-#           workspace: <index>
+#           workspace: <index>    # position on the output, not Hyprland's workspace ID
 #           command: <command>
 
 groups: {}
