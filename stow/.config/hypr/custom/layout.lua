@@ -38,3 +38,9 @@ hl.config({
 -- Switch tabs instantly: the crossfade makes both windows see-through, showing the wallpaper.
 -- fadeSwitch otherwise only fades between active_opacity and inactive_opacity, which are equal.
 hl.animation({ leaf = "fadeSwitch", enabled = false })
+
+-- Stack workspaces vertically, like niri. The speed and curve are those of dms/animations.lua,
+-- which sets each leaf, so they don't inherit the style from "workspaces".
+for _, leaf in ipairs({ "workspaces", "workspacesIn", "workspacesOut" }) do
+	hl.animation({ leaf = leaf, enabled = true, speed = 4.3, bezier = "dms_workspace", style = "slidevert" })
+end
