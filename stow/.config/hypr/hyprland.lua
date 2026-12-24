@@ -99,6 +99,7 @@ require("dms.windowrules")
 
 -- Custom files - don't forget to stow them.
 require("custom.layout")
+require("custom.gestures")
 require("custom.windowrules")
 require("custom.recent-windows")
 require("custom.xwayland")
