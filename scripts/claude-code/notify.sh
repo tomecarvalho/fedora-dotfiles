@@ -9,12 +9,15 @@ MAX_BODY_LENGTH=300
 
 input="$(cat)"
 
-# True if the focused niri window belongs to a process that this hook descends from
+# shellcheck source=../utils/wm.sh
+source "$(dirname "$(readlink -f "$0")")/../utils/wm.sh"
+
+# True if the focused window belongs to a process that this hook descends from
 # (the terminal or VS Code instance running Claude Code).
 is_session_focused() {
   local focused focused_pid app_id title project p
 
-  focused="$(niri msg -j focused-window 2>/dev/null)" || return 1
+  focused="$(wm_focused_window 2>/dev/null)" || return 1
   focused_pid="$(jq -r '.pid // empty' <<<"$focused")"
   app_id="$(jq -r '.app_id // empty' <<<"$focused")"
   title="$(jq -r '.title // empty' <<<"$focused")"
