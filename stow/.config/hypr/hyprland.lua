@@ -9,6 +9,10 @@ hl.on("hyprland.start", function()
 end)
 -- DMS_STARTUP_END
 
+-- Passed on to systemd, and so to DMS and the apps it launches, by the startup hook above.
+hl.env("EDITOR", "nvim")
+hl.env("TERMINAL", "kitty")
+
 hl.config({
 	input = {
 		-- empty inherits XKB_DEFAULT_LAYOUT (libxkbcommon), falls back to "us"
