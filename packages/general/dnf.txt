@@ -15,6 +15,7 @@ celluloid
 curl
 dankcalendar
 ddcutil
+desktop-file-utils
 dgop
 discord
 dms

@@ -1,0 +1,14 @@
+[Desktop Entry]
+# Overrides the snap's desktop entry to run Spotify natively on Wayland: it defaults to XWayland,
+# which is blurry on displays with fractional scaling.
+Type=Application
+Name=Spotify
+GenericName=Music Player
+Icon=/var/lib/snapd/snap/spotify/current/usr/share/spotify/icons/spotify-linux-128.png
+Exec=/var/lib/snapd/snap/bin/spotify --ozone-platform=wayland %U
+Terminal=false
+MimeType=x-scheme-handler/spotify;
+Categories=Audio;Music;Player;AudioVideo;
+StartupWMClass=spotify
+X-SnapInstanceName=spotify
+X-SnapAppName=spotify

@@ -34,6 +34,7 @@ ALL_STEPS=(
   blex_mono_nerd_font
   set_fonts_ibm_plex
   stow_apply
+  desktop_database
   yazi_plugins
   niri_dms
   hyprland_dms
@@ -216,6 +217,12 @@ system_services() {
     pipewire.socket \
     pipewire-pulse.socket \
     wireplumber.service
+}
+
+# Without it, stowed desktop entries that override a system one don't open its links (e.g. spotify:)
+desktop_database() {
+  echo "[desktop_database] Register the MIME types of the stowed desktop entries"
+  update-desktop-database "$HOME/.local/share/applications"
 }
 
 niri_dms() {
