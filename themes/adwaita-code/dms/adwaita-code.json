@@ -1,9 +1,9 @@
 {
   "id": "adwaitaCode",
   "name": "Adwaita Code",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": "tomecarvalho",
-  "description": "libadwaita greys with a soft blue accent",
+  "description": "libadwaita greys with a blue accent",
   "dark": {
     "surface": "#1d1d20",
     "surfaceText": "#ececee",
@@ -20,17 +20,17 @@
     "error": "#d87879",
     "errorText": "#1d1d20",
     "warning": "#d6b174",
-    "info": "#699edf",
-    "primary": "#699edf",
-    "primaryText": "#1d1d20",
-    "primaryContainer": "#485d7a",
+    "info": "#3584e4",
+    "primary": "#3584e4",
+    "primaryText": "#ffffff",
+    "primaryContainer": "#33537c",
     "secondary": "#96adca",
     "secondaryText": "#1d1d20",
-    "secondaryContainer": "#425269",
+    "secondaryContainer": "#334b6a",
     "tertiary": "#a7a7ca",
     "tertiaryContainer": "#555562",
-    "surfaceTint": "#699edf",
-    "secondaryFixedDim": "#699edf"
+    "surfaceTint": "#3584e4",
+    "secondaryFixedDim": "#3584e4"
   },
   "light": {
     "surface": "#ffffff",

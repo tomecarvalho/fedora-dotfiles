@@ -1,6 +1,6 @@
 # Adwaita Code
 
-libadwaita greys and a soft blue accent, with VS Code's Dark+ / Light+ syntax highlighting. Dark and light.
+libadwaita greys and a blue accent, with VS Code's Dark+ / Light+ syntax highlighting. Dark and light.
 
 - **DMS**: Settings > Personalization > Theme & Colors > Custom, then select [`adwaita-code.json`](./dms/adwaita-code.json). Kitty, GTK and Qt follow it.
 - **VS Code**: run [`install.sh`](./vscode/install.sh), then select "Adwaita Code Dark" / "Adwaita Code Light".

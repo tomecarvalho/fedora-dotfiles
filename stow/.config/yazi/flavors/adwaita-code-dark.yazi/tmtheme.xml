@@ -14,9 +14,9 @@
 				<key>foreground</key>
 				<string>#D4D4D4</string>
 				<key>caret</key>
-				<string>#699edf</string>
+				<string>#3584e4</string>
 				<key>selection</key>
-				<string>#344459</string>
+				<string>#243c5b</string>
 				<key>lineHighlight</key>
 				<string>#222226</string>
 			</dict>

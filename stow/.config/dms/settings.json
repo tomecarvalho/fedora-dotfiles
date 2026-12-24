@@ -29,7 +29,7 @@
   "floatingWindowSyncGlobal": true,
   "floatingWindowTransparency": 0.75,
   "floatingWindowForegroundTransparency": 0.75,
-  "widgetBackgroundColor": "sth",
+  "widgetBackgroundColor": "default",
   "niriLayoutGapsOverride": 1,
   "niriLayoutBorderSize": 1,
   "touchpadAccelProfile": "adaptive",
@@ -331,7 +331,8 @@
           "showWorkspaceName": false,
           "showSpecialWorkspaces": false,
           "showEmptyWorkspaces": true,
-          "workspaceFollowFocus": false
+          "workspaceFollowFocus": false,
+          "workspaceAppIconSizeOffset": 0
         },
         {
           "id": "focusedWindow",
@@ -398,20 +399,8 @@
             "screenSharing"
           ],
           "showAudioPercent": false,
-          "showScreenSharingIcon": false
-        },
-        {
-          "id": "sysmon",
-          "enabled": false,
-          "popout": "processes",
-          "metrics": [
-            {
-              "device": "gpu:10de:2f58",
-              "vals": [
-                "temp"
-              ]
-            }
-          ]
+          "showScreenSharingIcon": false,
+          "showNetworkIcon": true
         }
       ],
       "spacing": 0,
@@ -514,7 +503,8 @@
       "shadowDirectionMode": "inherit",
       "islandNotificationBadgeClearOnOpen": true,
       "followInterfaceStyle": true,
-      "widgetFollowInterfaceStyle": false
+      "widgetFollowInterfaceStyle": false,
+      "widgetStyle": "pills"
     },
     {
       "id": "bar1790433631819",
@@ -1209,5 +1199,8 @@
   "batteryLockTimeout": 300,
   "batterySuspendTimeout": 900,
   "lockBeforeSuspend": true,
-  "reduceMotion": false
+  "reduceMotion": false,
+  "widgetColorMode": "default",
+  "widgetActiveColor": "none",
+  "widgetIconColor": "default"
 }

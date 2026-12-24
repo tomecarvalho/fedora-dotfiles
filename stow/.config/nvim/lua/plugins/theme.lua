@@ -1,4 +1,4 @@
--- Adwaita Code: libadwaita greys and a soft blue accent, with VS Code's default syntax highlighting
+-- Adwaita Code: libadwaita greys and a blue accent, with VS Code's default syntax highlighting
 -- Matching DMS and VS Code themes: ~/fedora-dotfiles/themes/adwaita-code
 
 local function lualine_theme()
@@ -8,16 +8,16 @@ local function lualine_theme()
   local section = { fg = fg, bg = dark and "#3e3e43" or "#ebebed" }
   local bar = { fg = fg, bg = dark and "#28282c" or "#fafafb" }
 
-  local function mode(dark_color, light_color)
+  local function mode(dark_color, light_color, dark_fg)
     return {
-      a = { fg = dark and "#1d1d20" or "#ffffff", bg = dark and dark_color or light_color, gui = "bold" },
+      a = { fg = dark and (dark_fg or "#1d1d20") or "#ffffff", bg = dark and dark_color or light_color, gui = "bold" },
       b = section,
       c = bar,
     }
   end
 
   return {
-    normal = mode("#699edf", "#356aab"),
+    normal = mode("#3584e4", "#356aab", "#ffffff"),
     insert = mode("#93b693", "#496e4a"),
     visual = mode("#b4a1cb", "#6c5984"),
     replace = mode("#cf9c9b", "#875353"),
@@ -50,9 +50,9 @@ return {
         d_gray_20 = "#3e3e43",
         d_gray_40 = "#3a3a3e",
         d_gray_50 = "#4a4a4f",
-        d_blue_20 = "#425269", -- selected completion item
-        d_blue_40 = "#344459", -- selection
-        d_blue_90 = "#8abbf6", -- completion match
+        d_blue_20 = "#334b6a", -- selected completion item
+        d_blue_40 = "#243c5b", -- selection
+        d_blue_90 = "#81d0ff", -- completion match
         -- Light (l_*)
         l_white_10 = "#fafafb",
         l_white_20 = "#fafafb",
